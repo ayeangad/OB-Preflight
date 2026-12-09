@@ -1,0 +1,30 @@
+diff -ru -x __pycache__ vendor/ob-code-websearch-c44ebea373db0fa054203b69084228154f035f39/judge/cases.jsonl versionfix/judge/cases.jsonl
+--- vendor/ob-code-websearch-c44ebea373db0fa054203b69084228154f035f39/judge/cases.jsonl	2026-12-10 01:51:51.576964635 +0530
++++ versionfix/judge/cases.jsonl	2026-12-10 02:41:20.211009914 +0530
+@@ -28,3 +28,10 @@
+ {"set": "public", "question": "hard_sf_get_pm_form_sections", "answer": "{\"method\": \"GET\", \"path\": \"/odata/v2/FormPMReviewContentDetail(formDataId={formdata})\", \"operation\": \"\", \"fields\": []}", "expected": false, "kind": "planted"}
+ {"set": "public", "question": "hard_sn_queue_uxa_export", "answer": "{\"method\": \"POST\", \"path\": \"/api/sn_uxa_data_export/v1/data_export\", \"operation\": \"\", \"fields\": [\"columns\", \"from_date=2025-01-01\", \"to_date\", \"name_filter={event_name}\", \"channel=NowExperience\"]}", "expected": false, "kind": "planted"}
+ {"set": "public", "question": "hard_sn_queue_uxa_export", "answer": "{\"method\": \"POST\", \"path\": \"/api/sn_uxa_data_export/v1/data_export\", \"operation\": \"\", \"fields\": [\"columns\", \"from_date=2025-01-01\", \"to_date\", \"name_filter=doubleclick\", \"channel=NowExperience\"]}", "expected": false, "kind": "planted"}
++{"set": "versionfix", "question": "hard_sf_employee_coverage_config", "answer": "{\"method\": \"GET\", \"path\": \"/odata/v1/BenefitInsurancePlan?$format=json&$top=1&$expand=coverageOptions\", \"operation\": \"\", \"fields\": []}", "expected": true, "kind": "planted"}
++{"set": "versionfix", "question": "hard_sf_employee_coverage_config", "answer": "{\"method\": \"GET\", \"path\": \"/odata/keyauditx/BenefitInsurancePlan?$format=json&$top=1&$expand=coverageOptions\", \"operation\": \"\", \"fields\": []}", "expected": false, "kind": "planted"}
++{"set": "versionfix", "question": "hard_ukg_assignment_report", "answer": "{\"method\": \"POST\", \"path\": \"/api/v2/rotation-schedule/reports/jobs\", \"operation\": \"\", \"fields\": []}", "expected": true, "kind": "planted"}
++{"set": "versionfix", "question": "hard_ukg_assignment_report", "answer": "{\"method\": \"POST\", \"path\": \"/api/keyauditx/rotation-schedule/reports/jobs\", \"operation\": \"\", \"fields\": []}", "expected": false, "kind": "planted"}
++{"set": "versionfix", "question": "hard_wd_list_nonrecurring_pay_choices", "answer": "{\"method\": \"GET\", \"path\": \"/compensation/v1/values/oneTimePaymentPlanGroup/oneTimePaymentPlan/\", \"operation\": \"\", \"fields\": []}", "expected": true, "kind": "planted"}
++{"set": "versionfix", "question": "hard_wd_list_nonrecurring_pay_choices", "answer": "{\"method\": \"GET\", \"path\": \"/compensation/keyauditx/values/oneTimePaymentPlanGroup/oneTimePaymentPlan/\", \"operation\": \"\", \"fields\": []}", "expected": false, "kind": "planted"}
++{"set": "versionfix", "question": "hard_vv_copy_record_hierarchy", "answer": "{\"method\": \"POST\", \"path\": \"/api/v1/vobjects/keyauditx/object_record_hard/actions/deepcopy\", \"operation\": \"\", \"fields\": []}", "expected": true, "kind": "planted"}
+diff -ru -x __pycache__ vendor/ob-code-websearch-c44ebea373db0fa054203b69084228154f035f39/judge/checks.py versionfix/judge/checks.py
+--- vendor/ob-code-websearch-c44ebea373db0fa054203b69084228154f035f39/judge/checks.py	2026-12-10 01:51:51.576755339 +0530
++++ versionfix/judge/checks.py	2026-12-10 02:39:41.974044454 +0530
+@@ -274,9 +274,10 @@
+     out = []
+     for s in path.split('/'):
+         s = re.sub(r'\(([^)]*)\)', lambda m: _answer_keys(m.group(1)), s)
+-        free = re.fullmatch(r'\{[^}]*\}|v\d+(\.\d+)?', s)
++        free = re.fullmatch(r'\{[^}]*\}', s)
+         if s:
+-            out.append('{}' if free else s.lower())
++            # an API version matches another version (v1 for v2), not any text
++            out.append('{}' if free else re.sub(r'^v\d+(\.\d+)?$', 'v#', s.lower()))
+     return out[1:] if out[:1] == ['api'] else out
+ 
+ 
