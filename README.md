@@ -29,7 +29,7 @@ There are two arms (built-in search and fetch, or no tools) with 3 repeats each,
 | Workday | 4 | 7 / 12 | 3 / 12 |
 | **All** | **30** | **76 / 90** | **13 / 90** |
 
-- **ServiceNow, UKG, Veeva and Genesys are 21 of the 30 tickets, and search clears 61 of 63 sessions there.** If your API arms do too, only the 9 SAP and Workday tickets separate them. Does the private split have the same vendor mix?
+- **ServiceNow, UKG, Veeva and Genesys are 21 of the 30 tickets, and search clears 61 of 63 sessions there.** If your API arms do too, only the 9 SAP and Workday tickets separate them. Of those 9, the 5 SAP answer pages are on help.sap.com, whose robots.txt is `User-agent: *` / `Disallow: /`. Under your `crawler_open` rule, would they run apart from the ranking, leaving 4 Workday tickets? (The public rows don't carry `crawler_open`; `native/pages/` has the check.)
 - **8 of the 14 failed sessions never saw the route.** help.sap.com fetches returned only the page title or failed, and community.workday.com returned 404 or title-only, so the agent fell back to third-party mirrors. In the other 6, it saw the route and still answered wrong.
 - **5 tickets pass with no tools in at least 2 of 3 repeats**, despite their `why_opaque` notes. In one of them (`hard_wd_reporting_restrictions`), the question's "sends this request today" line already gives `GET /dataSources/id_hard`.
 
