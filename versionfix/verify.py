@@ -1,7 +1,7 @@
 """Apply fix.patch to a temp copy of the judge and grade everything with the original and the patched judge.
 
-Run from OB-Preflight with the pinned-httpx venv (records go through upstream's record -> _sent_call -> grade):
-  keyaudit/.venv/bin/python versionfix/verify.py
+Run from OB-Preflight in the venv from the README (records go through upstream's record -> _sent_call -> grade):
+  python versionfix/verify.py
 The judge comes from the vendored checkout, or from $OB_CODE_WEBSEARCH (a checkout at c44ebea) if set.
 Exits 1 if any number differs from the expected one."""
 import json, os, re, shutil, subprocess, sys, tempfile

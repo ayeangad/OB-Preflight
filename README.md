@@ -13,7 +13,7 @@ Checks I ran before your v2 private run, using your public data, your `question(
 | gold answers / your `cases.jsonl` | 30 / 30, 30 | 30 / 30, 0 changed |
 | 180 real agent answers below, verdicts changed | | 0 |
 
-`keyaudit/.venv/bin/python versionfix/verify.py` reproduces the table. It found this by mutating every gold answer one edit at a time (`keyaudit/`).
+`python versionfix/verify.py` reproduces the table (in the venv below). It found this by mutating every gold answer one edit at a time (`keyaudit/`).
 
 ## 2. Claude Code with only its built-in search
 
@@ -38,10 +38,16 @@ This is a different model and loop from your arms (Claude Sonnet in Claude Code,
 
 ## Reproduce
 
+From this repo's root:
+
 ```sh
 git clone https://github.com/openbenchmarks-labs/OB-Code-WebSearch && git -C OB-Code-WebSearch checkout c44ebea
-export OB_CODE_WEBSEARCH=$PWD/OB-Code-WebSearch     # a venv with its requirements.txt
-python native/grade.py table                          # every number in section 2, from native/runs/
-python native/grade.py checks                         # gold answers 30/30, garbage 0/30
-python native/run_session.py one hard_sf_get_pm_form_sections native 1   # one new session (needs the claude CLI)
+python -m venv .venv && .venv/bin/pip install -q -r OB-Code-WebSearch/requirements.txt && . .venv/bin/activate
+export OB_CODE_WEBSEARCH=$PWD/OB-Code-WebSearch
+python native/grade.py table        # every number in section 2, from the committed native/runs/
+python native/grade.py checks       # gold answers 30/30, garbage 0/30
+python versionfix/verify.py         # the table in section 1
 ```
+
+`native/run_session.py` runs new sessions (it needs the `claude` CLI). It skips session ids already in `native/runs/results.jsonl` and appends new ones there, which changes the table.
+

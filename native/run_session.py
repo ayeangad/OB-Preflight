@@ -12,7 +12,9 @@ import json, os, re, subprocess, sys, tempfile, threading, time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-REPO = Path(os.environ.get("OB_CODE_WEBSEARCH", "../OB-Code-WebSearch")).resolve()  # their repo at c44ebea
+REPO = Path(os.environ.get("OB_CODE_WEBSEARCH", "OB-Code-WebSearch")).resolve()  # their repo at c44ebea
+if not (REPO / "judge").is_dir():
+    sys.exit(f"set OB_CODE_WEBSEARCH to a checkout of OB-Code-WebSearch at c44ebea (tried {REPO})")
 sys.path.insert(0, str(REPO))
 from judge import checks as facts  # noqa: E402
 
@@ -173,6 +175,8 @@ def batch(arm, reps, conc):
 
 
 if __name__ == "__main__":
+    if len(sys.argv) < 2:
+        sys.exit("usage: python native/run_session.py prep | one <task_id> <arm> <repeat> | batch <arm> <repeats> <concurrency>   (set OB_CODE_WEBSEARCH)")
     cmd = sys.argv[1]
     if cmd == "prep":
         prep()

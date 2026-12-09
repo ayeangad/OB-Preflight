@@ -4,3 +4,4 @@ secrets/
 __pycache__/
 *.pyc
 reports/tmp/
+OB-Code-WebSearch/

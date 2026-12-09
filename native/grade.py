@@ -6,7 +6,9 @@
 import json, math, os, random, re, sys, tempfile
 from pathlib import Path
 
-REPO = Path(os.environ.get("OB_CODE_WEBSEARCH", "../OB-Code-WebSearch")).resolve()  # their repo at c44ebea
+REPO = Path(os.environ.get("OB_CODE_WEBSEARCH", "OB-Code-WebSearch")).resolve()  # their repo at c44ebea
+if not (REPO / "judge").is_dir():
+    sys.exit(f"set OB_CODE_WEBSEARCH to a checkout of OB-Code-WebSearch at c44ebea (tried {REPO})")
 sys.path.insert(0, str(REPO))
 from judge.checks import grade, _segments  # noqa: E402
 
@@ -289,6 +291,8 @@ def checks():
 
 
 if __name__ == "__main__":
+    if len(sys.argv) < 2:
+        sys.exit("usage: python native/grade.py table|checks   (set OB_CODE_WEBSEARCH to their repo at c44ebea)")
     if sys.argv[1] == "checks":
         checks()
     else:
