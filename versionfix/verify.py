@@ -1,101 +1,84 @@
-"""Grade the public split with the vendored judge and with versionfix/judge along upstream's selftest path
-(judge.checks.record -> harness/answer.py _sent_call -> grade) and print what changed.
-Run: keyaudit/.venv/bin/python versionfix/verify.py  (from OB-Preflight)"""
-import json, re, sys
+"""Apply fix.patch to a temp copy of the judge and grade everything with the original and the patched judge.
+
+Run from OB-Preflight with the pinned-httpx venv (records go through upstream's record -> _sent_call -> grade):
+  keyaudit/.venv/bin/python versionfix/verify.py
+The judge comes from the vendored checkout, or from $OB_CODE_WEBSEARCH (a checkout at c44ebea) if set.
+Exits 1 if any number differs from the expected one."""
+import json, os, re, shutil, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
 sys.path.insert(0, str(ROOT))
 from keyaudit.core import VENDOR, load_judge, verdict  # noqa: E402
 
-OLD = load_judge(VENDOR / "judge", VENDOR / "harness/answer.py")
-NEW = load_judge(ROOT / "versionfix/judge", VENDOR / "harness/answer.py")
-rows = {r["task_id"]: r for r in (json.loads(l) for l in (VENDOR / "data/questions.jsonl").read_text().splitlines() if l.strip())}
-audit = json.loads((ROOT / "reports/keyaudit.json").read_text())["rows"]
-VER = re.compile(r"^v\d+(\.\d+)?$")
+REPO = Path(os.environ.get("OB_CODE_WEBSEARCH") or VENDOR).resolve()
+tmp = Path(tempfile.mkdtemp(prefix="versionfix-"))
+shutil.copytree(REPO / "judge", tmp / "judge", ignore=shutil.ignore_patterns("__pycache__"))
+subprocess.run(["patch", "-p1", "--batch", "--forward", "-d", str(tmp), "-i", str(HERE / "fix.patch")], check=True)
+
+OLD = load_judge(REPO / "judge", REPO / "harness/answer.py")
+NEW = load_judge(tmp / "judge", REPO / "harness/answer.py")
+rows = {r["task_id"]: r for r in map(json.loads, filter(str.strip, (REPO / "data/questions.jsonl").read_text().splitlines()))}
+jl = lambda p: [json.loads(l) for l in Path(p).read_text().splitlines() if l.strip()]
+fails = []
+
+
+def check(label, got, want):
+    ok = got == want
+    fails.extend([] if ok else [label])
+    print(f"{'ok  ' if ok else 'FAIL'} {label}: {got}" + ("" if ok else f" (expected {want})"))
 
 
 def both(row, src):
     return verdict(OLD, row, src)["verdict"], verdict(NEW, row, src)["verdict"]
 
 
-def grade_both(row, answer):
-    acc = row["retrieval_key"]["accepted"]
-    return OLD["checks"].grade(acc, answer), NEW["checks"].grade(acc, answer)
+def gold(row):
+    return tuple(J["grade"](row, json.dumps(J["sent_call"](J["checks"].recorded(row, "gold")["requests"][0]))) for J in (OLD, NEW))
 
 
-def swap(v):
-    return "v1" if v != "v1" else "v2"
-
-
-out = {}
+VJUNK = re.compile(r"path segment \d+: '(v\d+(?:\.\d+)?)' -> 'keyauditx'")
 with ThreadPoolExecutor(6) as ex:
-    # (a) gold and starter (selftest: gold passes, starter refused unless known_issue)
-    sel = {}
-    for tid, row in rows.items():
-        for which in ("gold", "starter"):
-            sel[(tid, which)] = ex.submit(lambda row=row, which=which: (
-                OLD["grade"](row, json.dumps(OLD["sent_call"](OLD["checks"].recorded(row, which)["requests"][0]))),
-                NEW["grade"](row, json.dumps(NEW["sent_call"](NEW["checks"].recorded(row, which)["requests"][0])))))
-    # (c)(d)(e) every audited mutant re-graded; version-segment mutants also swapped to another version
-    mut, swaps = [], []
-    for ar in audit:
+    g = list(ex.map(gold, rows.values()))
+    mut = []
+    for ar in json.loads((ROOT / "reports/keyaudit.json").read_text())["rows"]:
         row = rows[ar["task_id"]]
         for m in ar["mutants"]:
-            mut.append((ar["task_id"], m, ex.submit(both, row, m["source"])))
-            hit = re.match(r"path segment \d+: '(v\d+(?:\.\d+)?)' -> 'keyauditx'", m["change"])
-            if m["class"] == "route_slot" and hit:
+            hit = m["class"] == "route_slot" and VJUNK.match(m["change"])
+            kind = "version-junk" if hit else "placeholder" if m["class"] == "route_slot" else "other"
+            mut.append((kind, ex.submit(both, row, m["source"])))
+            if hit:  # the same answer with a different real version in the slot
                 v = hit.group(1)
-                s2 = m["source"].replace("/keyauditx", "/" + swap(v), 1)
-                swaps.append((ar["task_id"], f"{v} -> {swap(v)}", ex.submit(both, row, s2)))
+                mut.append(("version-swap", ex.submit(both, row, m["source"].replace("/keyauditx", "/" + ("v2" if v == "v1" else "v1"), 1))))
+    mut = [(k, f.result()) for k, f in mut]
 
-    gold = {k: f.result() for k, f in sel.items()}
-    g_old = sum(o for (t, w), (o, n) in gold.items() if w == "gold")
-    g_new = sum(n for (t, w), (o, n) in gold.items() if w == "gold")
-    st_bad = [(t, o, n) for (t, w), (o, n) in gold.items() if w == "starter" and (o != n or n != (rows[t].get("known_issue") is not None))]
-    print(f"(a) gold accepted: vendored {g_old}/30, versionfix {g_new}/30; starters graded differently or unexpected: {st_bad}")
+check("gold accepted, original", sum(o for o, n in g), 30)
+check("gold accepted, patched", sum(n for o, n in g), 30)
 
-    # (b) cases.jsonl (vendored lines, then appended versionfix lines)
-    cases = [json.loads(l) for l in (ROOT / "versionfix/judge/cases.jsonl").read_text().splitlines() if l.strip()]
-    diff, wrong_new, vf = [], [], [0, 0]
-    for c in cases:
-        if c["question"] not in rows:
-            continue
-        o, n = grade_both(rows[c["question"]], c["answer"])
-        if c.get("set") == "versionfix":
-            vf[0] += 1
-            vf[1] += (n == c["expected"])
-            print(f"   versionfix case {c['question']} expected={c['expected']} vendored={o} versionfix={n}")
-        else:
-            diff += [c] if o != n else []
-            wrong_new += [c] if n != c["expected"] else []
-    nup = sum(1 for c in cases if c.get("set") != "versionfix" and c["question"] in rows)
-    print(f"(b) upstream cases {nup}: verdict changed {len(diff)}, wrong under versionfix {len(wrong_new)}; "
-          f"versionfix cases {vf[1]}/{vf[0]} as expected")
+grade2 = lambda c: (OLD["grade"](rows[c["question"]], c["answer"]), NEW["grade"](rows[c["question"]], c["answer"]))
+up = [(c, grade2(c)) for c in jl(REPO / "judge/cases.jsonl") if c["question"] in rows]
+check(f"upstream cases ({len(up)}) verdict changes", sum(o != n for c, (o, n) in up), 0)
+vf = [(c, grade2(c)) for c in jl(HERE / "cases.jsonl")]
+for c, (o, n) in vf:
+    print(f"     {c['question']} {json.loads(c['answer'])['path']}: expected {c['expected']}, original {o}, patched {n}")
+check(f"versionfix cases ({len(vf)}) as expected under patched", sum(n == c["expected"] for c, (o, n) in vf), len(vf))
 
-    table = {}
-    changed = []
-    for tid, m, f in mut:
-        o, n = f.result()
-        ver = m["class"] == "route_slot" and re.search(r": 'v\d+(\.\d+)?' ->", m["change"])
-        key = "route_slot (version)" if ver else ("route_slot (placeholder)" if m["class"] == "route_slot" else m["class"])
-        t = table.setdefault(key, [0, 0, 0])
-        t[0] += 1
-        t[1] += o == "accepted"
-        t[2] += n == "accepted"
-        if o != n:
-            changed.append((tid, m["change"], o, n))
-    print("(c/e) mutants: class | graded | accepted vendored | accepted versionfix")
-    for k, (a, b, c) in sorted(table.items()):
-        print(f"   {k} | {a} | {b} | {c}")
-    print(f"   mutants whose verdict changed: {len(changed)}; all version slots now rejected: "
-          f"{all(c[3] == 'rejected' and 'v' in c[1] for c in changed)}")
-    for c in changed:
-        print("   ", c)
-    sw = [(t, ch, f.result()) for t, ch, f in swaps]
-    print(f"(d) version-swap answers: {len(sw)}, accepted vendored {sum(r[0] == 'accepted' for *_, r in sw)}, "
-          f"versionfix {sum(r[1] == 'accepted' for *_, r in sw)}")
-    for t, ch, r in sw:
-        if r != ("accepted", "accepted"):
-            print("    not accepted:", t, ch, r)
+for kind, want in (("version-junk", (14, 14, 0)), ("version-swap", (14, 14, 14)), ("placeholder", (16, 16, 16))):
+    r = [v for k, v in mut if k == kind]
+    check(f"{kind} mutants (n, accepted original, accepted patched)",
+          (len(r), sum(o == "accepted" for o, n in r), sum(n == "accepted" for o, n in r)), want)
+other = [v for k, v in mut if k == "other"]
+check(f"other mutants ({len(other)}) verdict changes", sum(o != n for o, n in other), 0)
+
+tasks = {t["task_id"]: t for t in json.loads((ROOT / "native/runs/tasks.json").read_text())}
+real = jl(ROOT / "native/runs/results.jsonl")
+rg = lambda J, l: l["answer"] is not None and J["checks"].grade(tasks[l["task_id"]]["accepted"], json.dumps(l["answer"]))
+pairs = [(rg(OLD, l), rg(NEW, l)) for l in real]
+print(f"     real answers passing: original {sum(o for o, n in pairs)}, patched {sum(n for o, n in pairs)}")
+check(f"real answers ({len(real)}) verdict changes", sum(o != n for o, n in pairs), 0)
+
+shutil.rmtree(tmp)
+print("all numbers reproduced" if not fails else f"{len(fails)} check(s) failed")
+sys.exit(1 if fails else 0)

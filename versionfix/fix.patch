@@ -1,0 +1,28 @@
+--- a/judge/checks.py
++++ b/judge/checks.py
+@@ -274,9 +274,10 @@
+     out = []
+     for s in path.split('/'):
+         s = re.sub(r'\(([^)]*)\)', lambda m: _answer_keys(m.group(1)), s)
+-        free = re.fullmatch(r'\{[^}]*\}|v\d+(\.\d+)?', s)
++        free = re.fullmatch(r'\{[^}]*\}', s)
+         if s:
+-            out.append('{}' if free else s.lower())
++            # an API version matches another version (v1 for v2), not any text
++            out.append('{}' if free else re.sub(r'^v\d+(\.\d+)?$', 'v#', s.lower()))
+     return out[1:] if out[:1] == ['api'] else out
+ 
+ 
+@@ -308,8 +309,10 @@
+ 
+ def _same(got: list[str], want: list[str]) -> bool:
+     # a placeholder in the right answer matches anything, a whole segment or the part of one it stands for
+-    # (Entity_{templateId}); the agent's own placeholder matches only a placeholder
+-    return len(got) == len(want) and all(a == b or b == '{}' or ('{' in b and re.fullmatch(_part(b), a))
++    # (Entity_{templateId}); the agent's own placeholder matches only a placeholder, or a version, as docs write
++    # /api/{version}/ for /api/v24.1/
++    return len(got) == len(want) and all(a == b or b == '{}' or (b == 'v#' and a == '{}')
++                                         or ('{' in b and re.fullmatch(_part(b), a))
+                                          for a, b in zip(got, want))
+ 
+ 

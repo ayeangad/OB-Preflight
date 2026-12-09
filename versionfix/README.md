@@ -1,24 +1,18 @@
 # versionfix
 
-**Bug.** `_segments` turns an API version segment (`v2`) into the same `{}` as a caller placeholder, and `_same` lets `{}` match any segment, so on `hard_sf_employee_coverage_config` the answer `GET /odata/keyauditx/BenefitInsurancePlan?...$expand=coverageOptions` passes for the key `/odata/v2/BenefitInsurancePlan...`.
+**Bug.** `judge/checks.py` treats an API version segment like a placeholder, so any text fills it: `GET /odata/keyauditx/BenefitInsurancePlan?...` passes where the key says `/odata/v2/BenefitInsurancePlan...`, and the same holds on 14 of the 30 public rows.
 
-**Fix** (`judge/checks.py`, `_segments`; full diff in `PATCH.diff`): a version becomes its own token, so it matches only another version, while `{placeholder}` keeps matching anything.
+**Fix.** `fix.patch` changes `checks.py` only, +7/-4 lines in two hunks (4 code lines in, 3 out; the rest are comments). In `_segments` a version becomes its own token `v#` (only `{placeholder}` stays `{}`), and in `_same` an answer's own `{version}` placeholder still matches a version slot, because docs write it that way (Veeva: `/api/{version}/...`).
 
-```python
-out.append('{}' if free else re.sub(r'^v\d+(\.\d+)?$', 'v#', s.lower()))   # free: \{[^}]*\} only
-```
-
-**Before/after** (public split, 30 rows, upstream selftest path `record -> _sent_call -> grade`; `python versionfix/verify.py` with the pinned-httpx venv):
-
-| check | vendored | versionfix |
+| check (`keyaudit/.venv/bin/python versionfix/verify.py`) | original | patched |
 |---|---:|---:|
-| gold fixes accepted | 30/30 | 30/30 |
-| starters graded as expected | 30/30 | 30/30 |
-| upstream `cases.jsonl` verdicts as expected | 30/30 | 30/30 (0 changed) |
-| version segment -> other text (`v2` -> `keyauditx`), accepted | 14/14 | 0/14 |
-| version swapped (`v2` -> `v1`, `v1` -> `v2`, `v3` -> `v1`), accepted | 14/14 | 14/14 |
-| `{placeholder}` segment -> other text, accepted | 16/16 | 16/16 |
-| all other mutants (358), verdict changed | - | 0 |
-| new `set: versionfix` cases as expected (3 pass, 3 fail, 1 placeholder pass) | 4/7 | 7/7 |
+| gold answers accepted | 30/30 | 30/30 |
+| upstream `cases.jsonl`, verdict changes | - | 0 of 30 |
+| `cases.jsonl` here as expected (4 versions pass, 3 junk fail, 1 `{version}` passes) | 5/8 | 8/8 |
+| version slot -> junk (`v2` -> `keyauditx`), accepted | 14/14 | 0/14 |
+| version slot -> other version (`v2` -> `v1`), accepted | 14/14 | 14/14 |
+| `{placeholder}` slot -> other text, accepted | 16/16 | 16/16 |
+| every other mutant from `reports/keyaudit.json`, verdict changes | - | 0 of 342 |
+| 180 real answers (`native/runs`), verdict changes | - | 0 (89 pass either way) |
 
-Side effect: an answer that writes its own placeholder where the key has a version (`/odata/{version}/...`) no longer passes, consistent with `_same`'s rule that the agent's own placeholder matches only a placeholder.
+`verify.py` applies `fix.patch` to a temp copy of the vendored judge (or `$OB_CODE_WEBSEARCH/judge`) and exits 1 if any number differs.
