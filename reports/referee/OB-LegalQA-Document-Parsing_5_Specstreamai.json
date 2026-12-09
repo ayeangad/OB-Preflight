@@ -1,0 +1,157 @@
+{
+  "class": "vendor self-add",
+  "files": [
+    {
+      "class": "own (env key)",
+      "diff": "OB-LegalQA-Document-Parsing_5_Specstreamai:1",
+      "file": ".env.example",
+      "status": "modified"
+    },
+    {
+      "class": "own (roster/doc lines) + counts",
+      "diff": "OB-LegalQA-Document-Parsing_5_Specstreamai:13",
+      "file": "README.md",
+      "status": "modified"
+    },
+    {
+      "class": "own (new vendor file)",
+      "diff": "OB-LegalQA-Document-Parsing_5_Specstreamai:38",
+      "file": "harness/adapters/specstream.py",
+      "status": "new"
+    },
+    {
+      "class": "own (new vendor file)",
+      "diff": "OB-LegalQA-Document-Parsing_5_Specstreamai:150",
+      "file": "harness/tests/test_specstream.py",
+      "status": "new"
+    },
+    {
+      "class": "own (registry/roster)",
+      "diff": "OB-LegalQA-Document-Parsing_5_Specstreamai:225",
+      "file": "harness/tool_registry.py",
+      "status": "modified"
+    },
+    {
+      "class": "own (new vendor file)",
+      "diff": "OB-LegalQA-Document-Parsing_5_Specstreamai:245",
+      "file": "tools/specstream.yaml",
+      "status": "new"
+    }
+  ],
+  "findings": [
+    {
+      "category": "cost",
+      "check": "cost.unit_mismatch",
+      "detail": "",
+      "evidence": [
+        {
+          "diff": "OB-LegalQA-Document-Parsing_5_Specstreamai:266",
+          "path": "tools/specstream.yaml:16",
+          "text": "# List price: $0.80 per 1,000 documents ($0.0008 per document). The API"
+        },
+        {
+          "diff": "OB-LegalQA-Document-Parsing_5_Specstreamai:269",
+          "path": "tools/specstream.yaml:19",
+          "text": "usd_per_page: 0.0008"
+        }
+      ],
+      "peers": [],
+      "precedent": {
+        "found": false,
+        "how": "not searched",
+        "refs": []
+      },
+      "severity": "medium",
+      "severity_before_precedent": "medium",
+      "title": "Comment prices per document, key is usd_per_page"
+    },
+    {
+      "category": "parity",
+      "check": "parity.cache_claim",
+      "detail": "bypasses_vendor_cache: false while the reply carries a read-origin field.",
+      "evidence": [
+        {
+          "diff": "OB-LegalQA-Document-Parsing_5_Specstreamai:260",
+          "path": "tools/specstream.yaml:10",
+          "text": "bypasses_vendor_cache: false"
+        },
+        {
+          "diff": "OB-LegalQA-Document-Parsing_5_Specstreamai:118",
+          "path": "harness/adapters/specstream.py:75",
+          "text": "\"read_from\": item.get(\"read_from\"),"
+        }
+      ],
+      "peers": [],
+      "precedent": {
+        "found": false,
+        "how": "not searched",
+        "refs": []
+      },
+      "severity": "medium",
+      "severity_before_precedent": "medium",
+      "title": "Declares no vendor cache, but reads a cache-origin field"
+    },
+    {
+      "category": "cost",
+      "check": "cost.vendor_reported",
+      "detail": "Hooks: cost_cents, price_usd; not cross-checked to list price.",
+      "evidence": [
+        {
+          "diff": "OB-LegalQA-Document-Parsing_5_Specstreamai:115",
+          "path": "harness/adapters/specstream.py:72",
+          "text": "price_usd = data.get(\"price_usd\")"
+        },
+        {
+          "diff": "OB-LegalQA-Document-Parsing_5_Specstreamai:124",
+          "path": "harness/adapters/specstream.py:81",
+          "text": "meta[\"cost_cents\"] = {\"final_cost_cents\": round(float(price_usd) * 100.0, 6)}"
+        },
+        {
+          "diff": "OB-LegalQA-Document-Parsing_5_Specstreamai:143",
+          "path": "harness/adapters/specstream.py:100",
+          "text": "\"price_usd\": price_usd,"
+        }
+      ],
+      "peers": [],
+      "precedent": {
+        "found": true,
+        "how": "vendor-cost hooks in incumbent adapters",
+        "refs": [
+          {
+            "owner": "datalab",
+            "path": "harness/adapters/datalab.py:111",
+            "text": "\"cost_cents\": polled.get(\"cost_breakdown\"),"
+          }
+        ]
+      },
+      "severity": "low",
+      "severity_before_precedent": "medium",
+      "title": "Board cost comes from the vendor's own reply"
+    }
+  ],
+  "head": "9749174",
+  "pr": "OB-LegalQA-Document-Parsing_5_Specstreamai",
+  "repo": "OB-LegalQA-Document-Parsing",
+  "timeouts": [
+    {
+      "func": "parse",
+      "implicit": false,
+      "peer_timeouts": [
+        120.0,
+        300.0,
+        900.0,
+        1800.0
+      ],
+      "ref": {
+        "diff": "OB-LegalQA-Document-Parsing_5_Specstreamai:91",
+        "path": "harness/adapters/specstream.py:48",
+        "text": "response = httpx.post(URL, headers=headers, json=body, timeout=300)"
+      },
+      "role": "search",
+      "timeout": [
+        300.0
+      ]
+    }
+  ],
+  "vendor": "specstream"
+}

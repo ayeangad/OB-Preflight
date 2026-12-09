@@ -1,0 +1,131 @@
+{
+  "class": "vendor self-add",
+  "files": [
+    {
+      "class": "own (env key)",
+      "diff": "OB-Company-Search-Multi-Turn_16_asavor:1",
+      "file": ".env.example",
+      "status": "modified"
+    },
+    {
+      "class": "own (roster/doc lines)",
+      "diff": "OB-Company-Search-Multi-Turn_16_asavor:13",
+      "file": "README.md",
+      "status": "modified"
+    },
+    {
+      "class": "own (new vendor file)",
+      "diff": "OB-Company-Search-Multi-Turn_16_asavor:46",
+      "file": "harness/adapters/string.py",
+      "status": "new"
+    },
+    {
+      "class": "own (registry/roster)",
+      "diff": "OB-Company-Search-Multi-Turn_16_asavor:104",
+      "file": "harness/search_tools.py",
+      "status": "modified"
+    },
+    {
+      "class": "own (registry/roster)",
+      "diff": "OB-Company-Search-Multi-Turn_16_asavor:116",
+      "file": "harness/tests/test_search_tools.py",
+      "status": "modified"
+    },
+    {
+      "class": "own (new vendor file)",
+      "diff": "OB-Company-Search-Multi-Turn_16_asavor:154",
+      "file": "harness/tests/test_string.py",
+      "status": "new"
+    },
+    {
+      "class": "own (new vendor file)",
+      "diff": "OB-Company-Search-Multi-Turn_16_asavor:223",
+      "file": "tools/string.yaml",
+      "status": "new"
+    }
+  ],
+  "findings": [
+    {
+      "category": "hygiene",
+      "check": "hygiene.stale_base",
+      "detail": "base 3159a15, HEAD 7e08499; needs a rebase.",
+      "evidence": [
+        {
+          "diff": "OB-Company-Search-Multi-Turn_16_asavor:104",
+          "path": "harness/search_tools.py"
+        }
+      ],
+      "peers": [],
+      "precedent": {
+        "found": false,
+        "how": "not searched",
+        "refs": []
+      },
+      "severity": "low",
+      "severity_before_precedent": "low",
+      "title": "harness/search_tools.py changed on main since the PR base"
+    },
+    {
+      "category": "hygiene",
+      "check": "hygiene.stale_base",
+      "detail": "base 01bfb87, HEAD 23f2063; needs a rebase.",
+      "evidence": [
+        {
+          "diff": "OB-Company-Search-Multi-Turn_16_asavor:116",
+          "path": "harness/tests/test_search_tools.py"
+        }
+      ],
+      "peers": [],
+      "precedent": {
+        "found": false,
+        "how": "not searched",
+        "refs": []
+      },
+      "severity": "low",
+      "severity_before_precedent": "low",
+      "title": "harness/tests/test_search_tools.py changed on main since the PR base"
+    }
+  ],
+  "head": "e95a1e5",
+  "pr": "OB-Company-Search-Multi-Turn_16_asavor",
+  "repo": "OB-Company-Search-Multi-Turn",
+  "timeouts": [
+    {
+      "func": "search",
+      "implicit": false,
+      "peer_timeouts": [
+        45.0,
+        60.0,
+        90.0,
+        120.0
+      ],
+      "ref": {
+        "diff": "OB-Company-Search-Multi-Turn_16_asavor:74",
+        "path": "harness/adapters/string.py:23",
+        "text": "return tool_api.request("
+      },
+      "role": "search",
+      "timeout": [
+        60.0
+      ]
+    },
+    {
+      "func": "fetch",
+      "implicit": false,
+      "peer_timeouts": [
+        90.0,
+        120.0
+      ],
+      "ref": {
+        "diff": "OB-Company-Search-Multi-Turn_16_asavor:91",
+        "path": "harness/adapters/string.py:40",
+        "text": "return tool_api.request("
+      },
+      "role": "fetch",
+      "timeout": [
+        120.0
+      ]
+    }
+  ],
+  "vendor": "string"
+}

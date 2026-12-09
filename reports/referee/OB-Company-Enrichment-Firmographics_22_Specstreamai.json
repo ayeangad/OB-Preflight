@@ -1,0 +1,367 @@
+{
+  "class": "vendor self-add",
+  "files": [
+    {
+      "class": "own (env key)",
+      "diff": "OB-Company-Enrichment-Firmographics_22_Specstreamai:1",
+      "file": ".env.example",
+      "status": "modified"
+    },
+    {
+      "class": "shared doc edit",
+      "diff": "OB-Company-Enrichment-Firmographics_22_Specstreamai:10",
+      "file": "AGENTS.md",
+      "status": "modified"
+    },
+    {
+      "class": "own (roster/doc lines) + counts",
+      "diff": "OB-Company-Enrichment-Firmographics_22_Specstreamai:31",
+      "file": "README.md",
+      "status": "modified"
+    },
+    {
+      "class": "shared doc edit",
+      "diff": "OB-Company-Enrichment-Firmographics_22_Specstreamai:47",
+      "file": "harness/README.md",
+      "status": "modified"
+    },
+    {
+      "class": "own (new vendor file)",
+      "diff": "OB-Company-Enrichment-Firmographics_22_Specstreamai:60",
+      "file": "harness/adapters/specstream.py",
+      "status": "new"
+    },
+    {
+      "class": "own (new vendor file)",
+      "diff": "OB-Company-Enrichment-Firmographics_22_Specstreamai:140",
+      "file": "tests/test_specstream.py",
+      "status": "new"
+    },
+    {
+      "class": "own (new vendor file)",
+      "diff": "OB-Company-Enrichment-Firmographics_22_Specstreamai:253",
+      "file": "tools/specstream.yaml",
+      "status": "new"
+    }
+  ],
+  "findings": [
+    {
+      "category": "parity",
+      "check": "parity.latency_includes_postprocessing",
+      "detail": "Calls inside the span: extract_from_results (line 61). Contract: An answer's `latency_ms` is the vendor's time, without our connection setup. For a single request it excludes a retry's backoff. For the Nimble and Seltz search setups it is the search request only; the extraction model's time is ours and i",
+      "evidence": [
+        {
+          "diff": "OB-Company-Enrichment-Firmographics_22_Specstreamai:111",
+          "path": "harness/adapters/specstream.py:46",
+          "text": "started = time.perf_counter()"
+        },
+        {
+          "diff": "OB-Company-Enrichment-Firmographics_22_Specstreamai:133",
+          "path": "harness/adapters/specstream.py:68",
+          "text": "company, status, fields, latency_ms=round((time.perf_counter() - started) * 1000),"
+        },
+        {
+          "diff": "OB-Company-Enrichment-Firmographics_22_Specstreamai:126",
+          "path": "harness/adapters/specstream.py:61",
+          "text": "value, raw[\"extraction\"] = extract_from_results(company.name, company.domain, hits,"
+        },
+        {
+          "path": "harness/README.md:32",
+          "text": "An answer's `latency_ms` is the vendor's time, without our connection setup. For a single request it excludes a retry's backoff. For the Nimble and Seltz search setups it is the search request only; the extraction model's time is ours and i"
+        },
+        {
+          "path": "harness/README.md:42",
+          "text": "Each answer has `latency_ms`, as above, and `item_ms`: the wall time of the item's call, divided across the companies it covered. `item_ms` includes the extraction model for Nimble and Seltz."
+        },
+        {
+          "path": "harness/README.md:44",
+          "text": "`--summary-only` rebuilds `latency.md` and `latency.json` from the answers on disk and calls nothing. It gives the median and 90th percentile (nearest rank) of `latency_ms` per setup, and the median `item_ms`. Model turn time is not reporte"
+        }
+      ],
+      "peers": [],
+      "precedent": {
+        "found": false,
+        "how": "same detector on incumbent adapters",
+        "refs": []
+      },
+      "severity": "high",
+      "severity_before_precedent": "high",
+      "title": "latency_ms is our wall clock and the timed span includes post-processing"
+    },
+    {
+      "category": "cost",
+      "check": "cost.zero_on_empty",
+      "detail": "",
+      "evidence": [
+        {
+          "diff": "OB-Company-Enrichment-Firmographics_22_Specstreamai:280",
+          "path": "tools/specstream.yaml:22",
+          "text": "note: \"Web Search, $5 per 1,000 requests of up to 10 results; a search with no results is not billed (checked 2026-11-26). Extraction-model tokens are billed on top. Docs: https://specstream.ai/docs/search-api\""
+        }
+      ],
+      "peers": [],
+      "precedent": {
+        "found": false,
+        "how": "same claim in incumbents",
+        "refs": []
+      },
+      "severity": "medium",
+      "severity_before_precedent": "medium",
+      "title": "Pricing says empty replies are not billed"
+    },
+    {
+      "category": "cost",
+      "check": "cost.zero_on_empty",
+      "detail": "Empty / not-found replies cost nothing on the vendor's word.",
+      "evidence": [
+        {
+          "diff": "OB-Company-Enrichment-Firmographics_22_Specstreamai:122",
+          "path": "harness/adapters/specstream.py:57",
+          "text": "billed = 1 if data[\"sources\"] else 0"
+        }
+      ],
+      "peers": [],
+      "precedent": {
+        "found": true,
+        "how": "zero billing in incumbent adapters",
+        "refs": [
+          {
+            "owner": "companyenrich",
+            "path": "harness/adapters/company_enrich.py:75",
+            "text": "return self.answer(company, \"not_found\", latency_ms=response.latency_ms, cost_units=0.0,"
+          },
+          {
+            "owner": "companyenrich",
+            "path": "harness/adapters/company_enrich.py:70",
+            "text": "return self.answer(company, \"not_found\", latency_ms=error.response.latency_ms, cost_units=0.0,"
+          }
+        ]
+      },
+      "severity": "low",
+      "severity_before_precedent": "medium",
+      "title": "Billing drops to 0: 1 if data['sources'] else 0"
+    },
+    {
+      "category": "hygiene",
+      "check": "hygiene.layout_absent",
+      "detail": "New file tests/test_specstream.py targets a directory absent at HEAD.",
+      "evidence": [
+        {
+          "diff": "OB-Company-Enrichment-Firmographics_22_Specstreamai:140",
+          "path": "tests/test_specstream.py"
+        }
+      ],
+      "peers": [],
+      "precedent": {
+        "found": false,
+        "how": "not searched",
+        "refs": []
+      },
+      "severity": "low",
+      "severity_before_precedent": "low",
+      "title": "tests/ does not exist on main (96426e3)"
+    },
+    {
+      "category": "hygiene",
+      "check": "hygiene.stale_base",
+      "detail": "base 960f902, HEAD f446f68; needs a rebase.",
+      "evidence": [
+        {
+          "diff": "OB-Company-Enrichment-Firmographics_22_Specstreamai:1",
+          "path": ".env.example"
+        }
+      ],
+      "peers": [],
+      "precedent": {
+        "found": false,
+        "how": "not searched",
+        "refs": []
+      },
+      "severity": "low",
+      "severity_before_precedent": "low",
+      "title": ".env.example changed on main since the PR base"
+    },
+    {
+      "category": "hygiene",
+      "check": "hygiene.stale_base",
+      "detail": "base 61d87db, HEAD c54e280; needs a rebase.",
+      "evidence": [
+        {
+          "diff": "OB-Company-Enrichment-Firmographics_22_Specstreamai:10",
+          "path": "AGENTS.md"
+        }
+      ],
+      "peers": [],
+      "precedent": {
+        "found": false,
+        "how": "not searched",
+        "refs": []
+      },
+      "severity": "low",
+      "severity_before_precedent": "low",
+      "title": "AGENTS.md changed on main since the PR base"
+    },
+    {
+      "category": "hygiene",
+      "check": "hygiene.stale_base",
+      "detail": "base 5753f3e, HEAD 019d084; needs a rebase.",
+      "evidence": [
+        {
+          "diff": "OB-Company-Enrichment-Firmographics_22_Specstreamai:31",
+          "path": "README.md"
+        }
+      ],
+      "peers": [],
+      "precedent": {
+        "found": false,
+        "how": "not searched",
+        "refs": []
+      },
+      "severity": "low",
+      "severity_before_precedent": "low",
+      "title": "README.md changed on main since the PR base"
+    },
+    {
+      "category": "hygiene",
+      "check": "hygiene.stale_base",
+      "detail": "base 632ac6b, HEAD 4e54130; needs a rebase.",
+      "evidence": [
+        {
+          "diff": "OB-Company-Enrichment-Firmographics_22_Specstreamai:47",
+          "path": "harness/README.md"
+        }
+      ],
+      "peers": [],
+      "precedent": {
+        "found": false,
+        "how": "not searched",
+        "refs": []
+      },
+      "severity": "low",
+      "severity_before_precedent": "low",
+      "title": "harness/README.md changed on main since the PR base"
+    },
+    {
+      "category": "parity",
+      "check": "parity.answer_field_missing",
+      "detail": "Set by ['nimble', 'seltz']; errors from this vendor go unclassified.",
+      "evidence": [
+        {
+          "diff": "OB-Company-Enrichment-Firmographics_22_Specstreamai:132",
+          "path": "harness/adapters/specstream.py:67",
+          "text": "return self.answer("
+        }
+      ],
+      "peers": [],
+      "precedent": {
+        "found": true,
+        "how": "incumbent adapters whose answer() calls omit error_class",
+        "refs": [
+          {
+            "owner": "apollo",
+            "path": "harness/adapters/apollo.py"
+          },
+          {
+            "owner": "companyenrich",
+            "path": "harness/adapters/company_enrich.py"
+          },
+          {
+            "owner": "coresignal",
+            "path": "harness/adapters/coresignal.py"
+          },
+          {
+            "owner": "exa",
+            "path": "harness/adapters/exa.py"
+          },
+          {
+            "owner": "firecrawl",
+            "path": "harness/adapters/firecrawl.py"
+          },
+          {
+            "owner": "parallel",
+            "path": "harness/adapters/parallel.py"
+          },
+          {
+            "owner": "peopledatalabs",
+            "path": "harness/adapters/people_data_labs.py"
+          },
+          {
+            "owner": "predictleads",
+            "path": "harness/adapters/predictleads.py"
+          }
+        ]
+      },
+      "severity": "low",
+      "severity_before_precedent": "medium",
+      "title": "Result rows never set error_class"
+    },
+    {
+      "category": "scope",
+      "check": "scope.shared_doc_edit",
+      "detail": "Edits to shared documentation or configuration that are not roster lines for this vendor.",
+      "evidence": [
+        {
+          "diff": "OB-Company-Enrichment-Firmographics_22_Specstreamai:27",
+          "path": "AGENTS.md:21",
+          "text": "+.venv/bin/python -B -m unittest discover -s tests"
+        }
+      ],
+      "peers": [],
+      "precedent": {
+        "found": false,
+        "how": "not searched",
+        "refs": []
+      },
+      "severity": "low",
+      "severity_before_precedent": "low",
+      "title": "AGENTS.md: 1 changed line(s) that do not name specstream"
+    },
+    {
+      "category": "scope",
+      "check": "scope.shared_doc_edit",
+      "detail": "Edits to shared documentation or configuration that are not roster lines for this vendor; the lines name nimble, parallel, seltz.",
+      "evidence": [
+        {
+          "diff": "OB-Company-Enrichment-Firmographics_22_Specstreamai:55",
+          "path": "harness/README.md:12",
+          "text": "-- `web_research.py` — The question, output schema and response parsing that Exa, Parallel, Seltz and Nimble share, and the model step that reads search results "
+        }
+      ],
+      "peers": [],
+      "precedent": {
+        "found": false,
+        "how": "not searched",
+        "refs": []
+      },
+      "severity": "low",
+      "severity_before_precedent": "low",
+      "title": "harness/README.md: 1 changed line(s) that do not name specstream"
+    }
+  ],
+  "head": "96426e3",
+  "pr": "OB-Company-Enrichment-Firmographics_22_Specstreamai",
+  "repo": "OB-Company-Enrichment-Firmographics",
+  "timeouts": [
+    {
+      "func": "lookup",
+      "implicit": false,
+      "peer_timeouts": [
+        45.0,
+        60.0,
+        90.0,
+        180.0,
+        600.0
+      ],
+      "ref": {
+        "diff": "OB-Company-Enrichment-Firmographics_22_Specstreamai:114",
+        "path": "harness/adapters/specstream.py:49",
+        "text": "response = http_client.request_json(\"POST\", SEARCH_URL, headers=headers, json=request_body, timeout=SEARCH_TIMEOUT)"
+      },
+      "role": "search",
+      "timeout": [
+        60.0
+      ]
+    }
+  ],
+  "vendor": "specstream"
+}

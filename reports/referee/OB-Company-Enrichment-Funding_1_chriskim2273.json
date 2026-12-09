@@ -1,0 +1,313 @@
+{
+  "class": "vendor self-add",
+  "files": [
+    {
+      "class": "own (env key)",
+      "diff": "OB-Company-Enrichment-Funding_1_chriskim2273:1",
+      "file": ".env.example",
+      "status": "modified"
+    },
+    {
+      "class": "own (roster/doc lines) + counts",
+      "diff": "OB-Company-Enrichment-Funding_1_chriskim2273:13",
+      "file": "AGENTS.md",
+      "status": "modified"
+    },
+    {
+      "class": "own (roster/doc lines) + counts",
+      "diff": "OB-Company-Enrichment-Funding_1_chriskim2273:26",
+      "file": "README.md",
+      "status": "modified"
+    },
+    {
+      "class": "own (new vendor file)",
+      "diff": "OB-Company-Enrichment-Funding_1_chriskim2273:51",
+      "file": "harness/adapters/fundingwire.py",
+      "status": "new"
+    },
+    {
+      "class": "own (new vendor file)",
+      "diff": "OB-Company-Enrichment-Funding_1_chriskim2273:151",
+      "file": "tools/fundingwire.yaml",
+      "status": "new"
+    }
+  ],
+  "findings": [
+    {
+      "category": "cost",
+      "check": "cost.no_usd",
+      "detail": "",
+      "evidence": [
+        {
+          "diff": "OB-Company-Enrichment-Funding_1_chriskim2273:169",
+          "path": "tools/fundingwire.yaml:13",
+          "text": "usd: null"
+        }
+      ],
+      "peers": [],
+      "precedent": {
+        "found": false,
+        "how": "usd: null in incumbent tools/*.yaml",
+        "refs": []
+      },
+      "severity": "high",
+      "severity_before_precedent": "high",
+      "title": "Pricing has no dollar value (usd: null)"
+    },
+    {
+      "category": "hygiene",
+      "check": "hygiene.layout_absent",
+      "detail": "New file tools/fundingwire.yaml targets a directory absent at HEAD.",
+      "evidence": [
+        {
+          "diff": "OB-Company-Enrichment-Funding_1_chriskim2273:151",
+          "path": "tools/fundingwire.yaml"
+        }
+      ],
+      "peers": [],
+      "precedent": {
+        "found": false,
+        "how": "not searched",
+        "refs": []
+      },
+      "severity": "high",
+      "severity_before_precedent": "high",
+      "title": "tools/ does not exist on main (b56eb91)"
+    },
+    {
+      "category": "hygiene",
+      "check": "hygiene.layout_absent",
+      "detail": "New file harness/adapters/fundingwire.py targets a directory absent at HEAD.",
+      "evidence": [
+        {
+          "diff": "OB-Company-Enrichment-Funding_1_chriskim2273:51",
+          "path": "harness/adapters/fundingwire.py"
+        }
+      ],
+      "peers": [],
+      "precedent": {
+        "found": false,
+        "how": "not searched",
+        "refs": []
+      },
+      "severity": "high",
+      "severity_before_precedent": "high",
+      "title": "harness/adapters/ does not exist on main (b56eb91)"
+    },
+    {
+      "category": "cost",
+      "check": "cost.vendor_reported",
+      "detail": "Hooks: billing, credits_charged; not cross-checked to list price.",
+      "evidence": [
+        {
+          "diff": "OB-Company-Enrichment-Funding_1_chriskim2273:88",
+          "path": "harness/adapters/fundingwire.py:32",
+          "text": "billing = _body(response).get(\"billing\")"
+        },
+        {
+          "diff": "OB-Company-Enrichment-Funding_1_chriskim2273:89",
+          "path": "harness/adapters/fundingwire.py:33",
+          "text": "value = billing.get(\"credits_charged\") if isinstance(billing, dict) else None"
+        }
+      ],
+      "peers": [],
+      "precedent": {
+        "found": false,
+        "how": "vendor-cost hooks in incumbent adapters",
+        "refs": []
+      },
+      "severity": "medium",
+      "severity_before_precedent": "medium",
+      "title": "Board cost comes from the vendor's own reply"
+    },
+    {
+      "category": "endpoint",
+      "check": "endpoint.gateway_host",
+      "detail": "Not a vendor-owned domain; hard to reproduce or attribute.",
+      "evidence": [
+        {
+          "diff": "OB-Company-Enrichment-Funding_1_chriskim2273:67",
+          "path": "harness/adapters/fundingwire.py:11",
+          "text": "API_URL = \"https://oia5pwm9y8.execute-api.us-east-1.amazonaws.com/prod\""
+        }
+      ],
+      "peers": [],
+      "precedent": {
+        "found": false,
+        "how": "gateway hosts in incumbent adapters",
+        "refs": []
+      },
+      "severity": "medium",
+      "severity_before_precedent": "medium",
+      "title": "Endpoint is a raw cloud gateway: https://oia5pwm9y8.execute-api.us-east-1.amazonaws.com/prod"
+    },
+    {
+      "category": "endpoint",
+      "check": "endpoint.vendor_only_keys",
+      "detail": "",
+      "evidence": [
+        {
+          "diff": "OB-Company-Enrichment-Funding_1_chriskim2273:174",
+          "path": "tools/fundingwire.yaml:18",
+          "text": "note: API keys are issued on request by mitchell@fundingwire.ai."
+        }
+      ],
+      "peers": [],
+      "precedent": {
+        "found": false,
+        "how": "not searched",
+        "refs": []
+      },
+      "severity": "medium",
+      "severity_before_precedent": "medium",
+      "title": "Keys only obtainable from the vendor"
+    },
+    {
+      "category": "hygiene",
+      "check": "hygiene.no_tests",
+      "detail": "",
+      "evidence": [],
+      "peers": [],
+      "precedent": {
+        "found": false,
+        "how": "not searched",
+        "refs": []
+      },
+      "severity": "medium",
+      "severity_before_precedent": "medium",
+      "title": "No test or fixture for the new adapter"
+    },
+    {
+      "category": "parity",
+      "check": "parity.timeout_default",
+      "detail": "Peer search timeouts: []. Default defined at n/a.",
+      "evidence": [
+        {
+          "diff": "OB-Company-Enrichment-Funding_1_chriskim2273:107",
+          "path": "harness/adapters/fundingwire.py:51",
+          "text": "matched = self.get(f\"{API_URL}/v1/companies\", headers=headers, params={\"domain\": company.domain, \"limit\": 5})"
+        }
+      ],
+      "peers": [],
+      "precedent": {
+        "found": false,
+        "how": "peer requests in the same role that also omit timeout",
+        "refs": []
+      },
+      "severity": "medium",
+      "severity_before_precedent": "medium",
+      "title": "search request in lookup sets no timeout; falls back to shared default None"
+    },
+    {
+      "category": "parity",
+      "check": "parity.timeout_default",
+      "detail": "Peer search timeouts: []. Default defined at n/a.",
+      "evidence": [
+        {
+          "diff": "OB-Company-Enrichment-Funding_1_chriskim2273:117",
+          "path": "harness/adapters/fundingwire.py:61",
+          "text": "rounds = self.get(f\"{API_URL}/v1/funding-rounds\", headers=headers,"
+        }
+      ],
+      "peers": [],
+      "precedent": {
+        "found": false,
+        "how": "peer requests in the same role that also omit timeout",
+        "refs": []
+      },
+      "severity": "medium",
+      "severity_before_precedent": "medium",
+      "title": "search request in lookup sets no timeout; falls back to shared default None"
+    },
+    {
+      "category": "hygiene",
+      "check": "hygiene.stale_base",
+      "detail": "base 62d7a20, HEAD 0263c0c; needs a rebase.",
+      "evidence": [
+        {
+          "diff": "OB-Company-Enrichment-Funding_1_chriskim2273:1",
+          "path": ".env.example"
+        }
+      ],
+      "peers": [],
+      "precedent": {
+        "found": false,
+        "how": "not searched",
+        "refs": []
+      },
+      "severity": "low",
+      "severity_before_precedent": "low",
+      "title": ".env.example changed on main since the PR base"
+    },
+    {
+      "category": "hygiene",
+      "check": "hygiene.stale_base",
+      "detail": "base b5bc8c0, HEAD 3781b0f; needs a rebase.",
+      "evidence": [
+        {
+          "diff": "OB-Company-Enrichment-Funding_1_chriskim2273:13",
+          "path": "AGENTS.md"
+        }
+      ],
+      "peers": [],
+      "precedent": {
+        "found": false,
+        "how": "not searched",
+        "refs": []
+      },
+      "severity": "low",
+      "severity_before_precedent": "low",
+      "title": "AGENTS.md changed on main since the PR base"
+    },
+    {
+      "category": "hygiene",
+      "check": "hygiene.stale_base",
+      "detail": "base ca6f3cd, HEAD 11c6918; needs a rebase.",
+      "evidence": [
+        {
+          "diff": "OB-Company-Enrichment-Funding_1_chriskim2273:26",
+          "path": "README.md"
+        }
+      ],
+      "peers": [],
+      "precedent": {
+        "found": false,
+        "how": "not searched",
+        "refs": []
+      },
+      "severity": "low",
+      "severity_before_precedent": "low",
+      "title": "README.md changed on main since the PR base"
+    }
+  ],
+  "head": "b56eb91",
+  "pr": "OB-Company-Enrichment-Funding_1_chriskim2273",
+  "repo": "OB-Company-Enrichment-Funding",
+  "timeouts": [
+    {
+      "func": "lookup",
+      "implicit": true,
+      "peer_timeouts": [],
+      "ref": {
+        "diff": "OB-Company-Enrichment-Funding_1_chriskim2273:107",
+        "path": "harness/adapters/fundingwire.py:51",
+        "text": "matched = self.get(f\"{API_URL}/v1/companies\", headers=headers, params={\"domain\": company.domain, \"limit\": 5})"
+      },
+      "role": "search",
+      "timeout": []
+    },
+    {
+      "func": "lookup",
+      "implicit": true,
+      "peer_timeouts": [],
+      "ref": {
+        "diff": "OB-Company-Enrichment-Funding_1_chriskim2273:117",
+        "path": "harness/adapters/fundingwire.py:61",
+        "text": "rounds = self.get(f\"{API_URL}/v1/funding-rounds\", headers=headers,"
+      },
+      "role": "search",
+      "timeout": []
+    }
+  ],
+  "vendor": "fundingwire"
+}

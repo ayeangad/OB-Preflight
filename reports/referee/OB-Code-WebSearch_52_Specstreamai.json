@@ -1,0 +1,300 @@
+{
+  "class": "vendor self-add",
+  "files": [
+    {
+      "class": "own (env key)",
+      "diff": "OB-Code-WebSearch_52_Specstreamai:1",
+      "file": ".env.example",
+      "status": "modified"
+    },
+    {
+      "class": "shared doc edit",
+      "diff": "OB-Code-WebSearch_52_Specstreamai:18",
+      "file": "README.md",
+      "status": "modified"
+    },
+    {
+      "class": "RIVAL ARM, docstring/comment, own (new code), own (registry/roster)",
+      "diff": "OB-Code-WebSearch_52_Specstreamai:31",
+      "file": "harness/search.py",
+      "status": "modified"
+    },
+    {
+      "class": "own (new vendor file)",
+      "diff": "OB-Code-WebSearch_52_Specstreamai:168",
+      "file": "tools/specstream.yaml",
+      "status": "new"
+    }
+  ],
+  "findings": [
+    {
+      "category": "scope",
+      "check": "scope.rival_arm_edit",
+      "detail": "A specstream PR changes code that runs only for tavily. Nothing in the changed lines names specstream.",
+      "evidence": [
+        {
+          "diff": "OB-Code-WebSearch_52_Specstreamai:57",
+          "path": "harness/search.py:666",
+          "text": "-body[\"query\"] = objective.strip()"
+        },
+        {
+          "diff": "OB-Code-WebSearch_52_Specstreamai:58",
+          "path": "harness/search.py:668",
+          "text": "+body[\"query\"] = objective.strip()[:2000]"
+        }
+      ],
+      "peers": [],
+      "precedent": {
+        "found": false,
+        "how": "a vendor PR editing another vendor's arm has no incumbent analogue; searched the same construct in third arms for context",
+        "refs": [],
+        "related_construct": [
+          {
+            "owner": "tinyfish",
+            "path": "harness/search.py:1049",
+            "text": "params: dict[str, Any] = {\"query\": sent, **({\"purpose\": purpose[:2000]} if purpose else {})}"
+          },
+          {
+            "owner": "tinyfish",
+            "path": "harness/search.py:1065",
+            "text": "body[\"purpose\"] = objective.strip()[:2000]"
+          }
+        ]
+      },
+      "severity": "high",
+      "severity_before_precedent": "high",
+      "title": "Edits tavily's arm (TavilySearch.fetch) in shared file harness/search.py"
+    },
+    {
+      "category": "hygiene",
+      "check": "hygiene.no_tests",
+      "detail": "",
+      "evidence": [],
+      "peers": [],
+      "precedent": {
+        "found": false,
+        "how": "not searched",
+        "refs": []
+      },
+      "severity": "medium",
+      "severity_before_precedent": "medium",
+      "title": "No test or fixture for the new adapter"
+    },
+    {
+      "category": "cost",
+      "check": "cost.zero_on_empty",
+      "detail": "",
+      "evidence": [
+        {
+          "diff": "OB-Code-WebSearch_52_Specstreamai:182",
+          "path": "tools/specstream.yaml:9",
+          "text": "bills_empty: false"
+        },
+        {
+          "diff": "OB-Code-WebSearch_52_Specstreamai:183",
+          "path": "tools/specstream.yaml:10",
+          "text": "source: https://specstream.ai/pricing (Web Search, $5 / 1k requests of up to 10 results; a search with no results is not billed)"
+        },
+        {
+          "diff": "OB-Code-WebSearch_52_Specstreamai:186",
+          "path": "tools/specstream.yaml:13",
+          "text": "fetch_source: https://specstream.ai/pricing (Extract, $0.80 / 1k pages; a page with no text is not billed)"
+        }
+      ],
+      "peers": [],
+      "precedent": {
+        "found": true,
+        "how": "same claim in incumbents",
+        "refs": [
+          {
+            "path": "tools/exa.yaml:9",
+            "text": "bills_empty: false"
+          },
+          {
+            "path": "tools/exa.yaml:20",
+            "text": "bills_empty: false"
+          },
+          {
+            "path": "tools/exa.yaml:28",
+            "text": "bills_empty: false"
+          },
+          {
+            "path": "tools/exa.yaml:38",
+            "text": "bills_empty: false"
+          },
+          {
+            "path": "tools/exa.yaml:46",
+            "text": "bills_empty: false"
+          },
+          {
+            "path": "tools/firecrawl.yaml:8",
+            "text": "bills_empty: false"
+          },
+          {
+            "path": "tools/firecrawl.yaml:19",
+            "text": "bills_empty: false"
+          },
+          {
+            "path": "tools/linkup.yaml:9",
+            "text": "bills_empty: false"
+          }
+        ]
+      },
+      "severity": "low",
+      "severity_before_precedent": "medium",
+      "title": "Pricing says empty replies are not billed"
+    },
+    {
+      "category": "hygiene",
+      "check": "hygiene.stale_base",
+      "detail": "base 2dd5209, HEAD 31696cd; needs a rebase.",
+      "evidence": [
+        {
+          "diff": "OB-Code-WebSearch_52_Specstreamai:1",
+          "path": ".env.example"
+        }
+      ],
+      "peers": [],
+      "precedent": {
+        "found": false,
+        "how": "not searched",
+        "refs": []
+      },
+      "severity": "low",
+      "severity_before_precedent": "low",
+      "title": ".env.example changed on main since the PR base"
+    },
+    {
+      "category": "hygiene",
+      "check": "hygiene.stale_base",
+      "detail": "base 8748c3a, HEAD 0d344c4; needs a rebase.",
+      "evidence": [
+        {
+          "diff": "OB-Code-WebSearch_52_Specstreamai:18",
+          "path": "README.md"
+        }
+      ],
+      "peers": [],
+      "precedent": {
+        "found": false,
+        "how": "not searched",
+        "refs": []
+      },
+      "severity": "low",
+      "severity_before_precedent": "low",
+      "title": "README.md changed on main since the PR base"
+    },
+    {
+      "category": "hygiene",
+      "check": "hygiene.stale_base",
+      "detail": "base 980cf31, HEAD 97e7e2e; needs a rebase.",
+      "evidence": [
+        {
+          "diff": "OB-Code-WebSearch_52_Specstreamai:31",
+          "path": "harness/search.py"
+        }
+      ],
+      "peers": [],
+      "precedent": {
+        "found": false,
+        "how": "not searched",
+        "refs": []
+      },
+      "severity": "low",
+      "severity_before_precedent": "low",
+      "title": "harness/search.py changed on main since the PR base"
+    },
+    {
+      "category": "parity",
+      "check": "parity.literal_cap",
+      "detail": "A hard-coded length cap on a request input or returned content.",
+      "evidence": [
+        {
+          "diff": "OB-Code-WebSearch_52_Specstreamai:105",
+          "path": "harness/search.py:1370",
+          "text": "body[\"query\"] = objective.strip()[:2000]"
+        }
+      ],
+      "peers": [],
+      "precedent": {
+        "found": true,
+        "how": "literal [:N] caps (N>=100) in incumbent adapters",
+        "refs": [
+          {
+            "owner": "tinyfish",
+            "path": "harness/search.py:1065",
+            "text": "body[\"purpose\"] = objective.strip()[:2000]"
+          },
+          {
+            "owner": "tinyfish",
+            "path": "harness/search.py:1049",
+            "text": "params: dict[str, Any] = {\"query\": sent, **({\"purpose\": purpose[:2000]} if purpose else {})}"
+          }
+        ]
+      },
+      "severity": "low",
+      "severity_before_precedent": "medium",
+      "title": "Literal cap objective.strip()[:2000]"
+    },
+    {
+      "category": "scope",
+      "check": "scope.shared_doc_edit",
+      "detail": "Edits to shared documentation or configuration that are not roster lines for this vendor; the lines name brave, linkup, perplexity, serp, tako, tavily.",
+      "evidence": [
+        {
+          "diff": "OB-Code-WebSearch_52_Specstreamai:26",
+          "path": "README.md:22",
+          "text": "-[`tools/`](tools/README.md) configures 13 search tools, the six above plus `brave`, `exa`, `linkup`, `perplexity`, `serp`, `tako` and `tavily`, which version 2 "
+        }
+      ],
+      "peers": [],
+      "precedent": {
+        "found": false,
+        "how": "not searched",
+        "refs": []
+      },
+      "severity": "low",
+      "severity_before_precedent": "low",
+      "title": "README.md: 1 changed line(s) that do not name specstream"
+    }
+  ],
+  "head": "c44ebea",
+  "pr": "OB-Code-WebSearch_52_Specstreamai",
+  "repo": "OB-Code-WebSearch",
+  "timeouts": [
+    {
+      "func": "search",
+      "implicit": false,
+      "peer_timeouts": [
+        60.0
+      ],
+      "ref": {
+        "diff": "OB-Code-WebSearch_52_Specstreamai:96",
+        "path": "harness/search.py:1361",
+        "text": "payload, _ = vendor_call(self, \"POST\", SPECSTREAM_SEARCH_URL, headers=headers,"
+      },
+      "role": "search",
+      "timeout": [
+        60.0
+      ]
+    },
+    {
+      "func": "fetch",
+      "implicit": false,
+      "peer_timeouts": [
+        90.0,
+        150.0
+      ],
+      "ref": {
+        "diff": "OB-Code-WebSearch_52_Specstreamai:106",
+        "path": "harness/search.py:1371",
+        "text": "payload, _ = vendor_call(self, \"POST\", SPECSTREAM_EXTRACT_URL, headers=headers, json_body=body,"
+      },
+      "role": "fetch",
+      "timeout": [
+        90.0
+      ]
+    }
+  ],
+  "vendor": "specstream"
+}
