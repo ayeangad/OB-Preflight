@@ -8,11 +8,11 @@ Run with an interpreter that can import their judge (httpx is needed by question
 (task_id__arm__rK) that already has a line is skipped. Rate/usage-limit errors are retried with back-off and are
 not written as results; their transcripts are kept with an .attemptN suffix.
 """
-import json, re, subprocess, sys, tempfile, threading, time
+import json, os, re, subprocess, sys, tempfile, threading, time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-REPO = Path("/home/angad/Downloads/projects/ob-overnight/work/ob-repos/OB-Code-WebSearch")
+REPO = Path(os.environ.get("OB_CODE_WEBSEARCH", "../OB-Code-WebSearch")).resolve()  # their repo at c44ebea
 sys.path.insert(0, str(REPO))
 from judge import checks as facts  # noqa: E402
 

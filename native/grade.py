@@ -3,10 +3,10 @@
   python grade.py table [--repeats 1]   # markdown report on stdout
   python grade.py checks                # sanity checks (a) gold -> 30/30, (b) garbage -> 0/30
 """
-import json, math, random, re, sys, tempfile
+import json, math, os, random, re, sys, tempfile
 from pathlib import Path
 
-REPO = Path("/home/angad/Downloads/projects/ob-overnight/work/ob-repos/OB-Code-WebSearch")
+REPO = Path(os.environ.get("OB_CODE_WEBSEARCH", "../OB-Code-WebSearch")).resolve()  # their repo at c44ebea
 sys.path.insert(0, str(REPO))
 from judge.checks import grade, _segments  # noqa: E402
 
