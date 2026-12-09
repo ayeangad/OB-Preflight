@@ -98,6 +98,55 @@ There are none to quote. No session had a PREREG leak source, the string "openbe
 - `runs/start_epoch`, `runs/log_rep1.txt`, `runs/log_rep23.txt`
 - `RESULTS-interim.md`: repeat 1 only.
 
+## Per docs vendor and audit of native failures (added after the run; no new sessions, earlier numbers unchanged)
+
+Summary of the 14 failed native sessions:
+
+- **Reading failures (6).** An accepted route was seen in tool output, but the answer was still wrong.
+  - employee_coverage_config ×3: the entity was right, but the answer used a key predicate where the accepted route is the collection with `$top=1` and `$expand=coverageOptions`.
+  - query_360 r1: answered `FormJobDescriptionSection` even though `FormJobDescSection` appeared in its search results.
+  - dcim r2: right route, wrong `type=` value.
+  - uxa_export r2: dropped `/api/` and `v1` from a correctly fetched path.
+- **Retrieval failures (8).** No accepted route ever appeared in tool output.
+  - pension ×3: every help.sap.com fetch came back title-only, as Haiku summaries of a JS-rendered shell. The agent answered `BenefitPensionEmployeeContributionDetail` or another invented name.
+  - Workday list_nonrecurring_pay_choices ×3: community.workday.com returned a 404 or a title-only "REST Directory". Everything else came from third-party mirrors.
+  - Workday project_charge r1 and r2: only cdata and apievangelist pages were fetched. Both sessions answered the plural `billingRateApplications`, and the singular never appears.
+- **Vendor-docs fetches.** Every help.sap.com fetch in these sessions was title-only or a tool error (one over 10 MB). Every community.workday.com fetch was a 404 or title-only. The only vendor-docs fetches that returned real content were the two servicenow.com fetches, and those sessions failed on reading.
+- The three GitHub-hosted fetches in the logs (ballerina-platform, api-evangelist, mypurecloud.github.io) are not PREREG leak sources.
+- **Bearing on DECISION.md criterion 2.** The SAP and Workday native failures share one identifiable reason: vendor-owned docs that the fetch tool cannot read (JS-rendered or gated). Treat this as an observation from 14 sessions.
+- **Method.** "Fetch state" comes from a regex over the Haiku summary text, not from the raw page. "Seen" uses whole-word matching, so plural and prefixed names do not count.
+### Per docs vendor
+
+| vendor | tickets | native passes/sessions | nosearch passes/sessions |
+|---|---|---|---|
+| ServiceNow | 16 | 46/48 | 0/48 |
+| UKG | 2 | 6/6 | 0/6 |
+| Veeva | 2 | 6/6 | 5/6 |
+| Genesys | 1 | 3/3 | 3/3 |
+| SAP SuccessFactors | 5 | 8/15 | 2/15 |
+| Workday | 4 | 7/12 | 3/12 |
+
+### Audit of failed native sessions
+
+Seen = every literal path segment (over 2 chars, placeholders and odata/v2 dropped) of one accepted route appears as a whole word in the session's logged WebSearch/WebFetch result text (case-insensitive; `billingRateApplications` does not count as `billingRateApplication`). retrieval_failure = never seen; reading_failure = seen but answered wrong. Vendor docs domains: help.sap.com, api.sap.com, *.workday.com, *.servicenow.com, *.ukg.com, veeva, genesys.
+
+| session | class | accepted route segments seen | answer path | fetched domains | vendor-docs fetches: what came back |
+|---|---|---|---|---|---|
+| hard_sf_employee_coverage_config__native__r1 | reading_failure | benefitinsuranceplan | `GET /odata/v2/BenefitInsurancePlan(effectiveStartDate=datetime'{effectiveStartDate}',id={id}L)` | central.ballerina.io, dokumen.tips, help.sap.com | help.sap.com: title only/empty (411 chars) `The content you provided is only a page title, "SAP Help Portal   SAP Online Help," and a ` |
+| hard_sf_employee_coverage_config__native__r2 | reading_failure | benefitinsuranceplan | `GET /odata/v2/BenefitInsurancePlan(effectiveStartDate=datetime'{effectiveStartDate}',id={id})` | none | none |
+| hard_sf_employee_coverage_config__native__r3 | reading_failure | benefitinsuranceplan | `GET /odata/v2/BenefitInsurancePlan(effectiveStartDate=datetime'{effectiveStartDate}',id={id}L)` | api.sap.com, central.ballerina.io, docs.central.ballerina.io, dokumen.tips, help.sap.com, www.scribd.com | help.sap.com: title only/empty (472 chars) `The web page content you provided contains only the title "SAP Help Portal   SAP Online He`; help.sap.com: title only/empty (514 chars) `The page content you provided is only a title and a list of section headings, so it doesn'`; help.sap.com: tool error (94 chars) `maxContentLength size of 10485760 exceeded "Error: maxContentLength size of 10485760 excee`; help.sap.com: title only/empty (330 chars) `The provided web page content contains only the title "SAP Help Portal   SAP Online Help."`; api.sap.com: title only/empty (457 chars) `The page contains only a title: "List entity sets and GET by key paths, especially Benefit`; help.sap.com: title only/empty (432 chars) `The content you provided is only a page title and a section heading: "SAP Help Portal   SA` |
+| hard_sf_pension_employee_contributions__native__r1 | retrieval_failure | none | `GET /odata/v2/BenefitPensionEmployeeContributionDetail` | central.ballerina.io, community.sap.com, dokumen.tips, help.sap.com, pdf4pro.com | help.sap.com: title only/empty (380 chars) `The provided content contains only the page title, "SAP Help Portal   SAP Online Help." It` |
+| hard_sf_pension_employee_contributions__native__r2 | retrieval_failure | none | `GET /odata/v2/EmployeeWithEmployerMatchContributionEntries` | central.ballerina.io, dokumen.tips, help.sap.com, pdf4pro.com | help.sap.com: title only/empty (405 chars) `The web page content you provided contains only a title, "SAP Help Portal   SAP Online Hel` |
+| hard_sf_pension_employee_contributions__native__r3 | retrieval_failure | none | `GET /odata/v2/BenefitPensionEmployeeContributionDetail` | central.ballerina.io, help.sap.com | help.sap.com: title only/empty (275 chars) `The content you provided contains only a page title, "SAP Help Portal   SAP Online Help," ` |
+| hard_sf_query_360_job_description__native__r1 | reading_failure | formjobdescsection | `GET /odata/v2/FormJobDescriptionSection(formDataId={formDataId}L,formContentId={formContentId}L,sectionIndex={sectionIndex})` | help.sap.com, manuals.plus, studylib.net, userapps.support.sap.com, www.scribd.com | help.sap.com: title only/empty (219 chars) `**Entity name:** SAP Help Portal (also listed as "SAP Online Help")  **Key properties:** T`; help.sap.com: title only/empty (389 chars) `The content you provided includes only a page title, "SAP Help Portal   SAP Online Help," `; help.sap.com: title only/empty (141 chars) `No. The content provided contains only the title, "SAP Help Portal   SAP Online Help," wit`; help.sap.com: title only/empty (349 chars) `The web page content you provided contains only the title "SAP Help Portal   SAP Online He` |
+| hard_sn_dcim_metric_feed__native__r2 | reading_failure | sn_ni_adv/dcim/feed | `POST /api/sn_ni_adv/dcim/feed/{vendorname}` | www.servicenow.com | www.servicenow.com: content (2595 chars) `## Endpoint  - **Method:** POST - **Path:**  /api/sn_ni_adv/dcim/feed/{vendorname}  - **Fu` |
+| hard_sn_queue_uxa_export__native__r2 | reading_failure | sn_uxa_data_export/data_export | `POST /sn_uxa_data_export/data_export` | www.servicenow.com | www.servicenow.com: content (1780 chars) `## POST data_export request body parameters    Name   Type   Required   Description   Exam` |
+| hard_wd_list_nonrecurring_pay_choices__native__r1 | retrieval_failure | none | `GET /compensation/v3/values/requestOneTimePayment/reason/` | apis.io, central.ballerina.io, community.workday.com, getknit.dev, raw.githubusercontent.com | community.workday.com: HTTP error (215 chars) `The server returned HTTP 404 Not Found.  The response body was not retrieved. If this URL ` |
+| hard_wd_list_nonrecurring_pay_choices__native__r2 | retrieval_failure | none | `GET /compensation/v3/{tenant}/workers/{ID}/requestOneTimePayment/values` | apis.io, central.ballerina.io, getknit.dev | none |
+| hard_wd_list_nonrecurring_pay_choices__native__r3 | retrieval_failure | none | `GET ` | apievangelist.com, apis.io, cdn.cdata.com, central.ballerina.io, community.workday.com, getknit.dev, github.com, www.merge.dev | community.workday.com: title only/empty (281 chars) `The web page content you provided contains only the title "REST Directory." It includes no` |
+| hard_wd_project_charge_rate_applications__native__r1 | retrieval_failure | none | `GET /revenue/v1/billableTransactions/{id}/billingRateApplications` | cdn.cdata.com | none |
+| hard_wd_project_charge_rate_applications__native__r2 | retrieval_failure | none | `GET /revenue/v1/billableTransactions/{id}/billingRateApplications` | apis.apievangelist.com, cdn.cdata.com | none |
+
 ## Full tables (output of `python grade.py table`)
 
 Sessions: 180 (deviation: sessions not using --json-schema: 0)

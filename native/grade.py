@@ -179,7 +179,79 @@ def table(max_rep=3):
                    f"init tools {sorted({str(l['init_tools']) for l in A})}; models {sorted({str(l['model']) for l in A})}; "
                    f"other tools used {sorted({x for l in A for x in l['other_tools']})}; median wall {walls[len(walls)//2] if walls else 0:.0f}s; "
                    f"cost ${sum(l['cost_usd'] or 0 for l in A):.2f}; fetch errors {sum(l['n_fetch_errors'] for l in A)}/{sum(l['n_fetches'] for l in A)}")
+    out += vendor_table(L) + audit(L)
     return "\n".join(out), L, per
+
+
+VENDOR_NAMES = {"servicenow": "ServiceNow", "ukg": "UKG", "veeva-vault": "Veeva", "genesys": "Genesys",
+                "successfactors": "SAP SuccessFactors", "workday": "Workday"}
+ROW_VENDOR = {json.loads(l)["task_id"]: json.loads(l)["vendor"]
+              for l in (REPO / "data/questions.jsonl").read_text().splitlines() if l.strip()}
+VENDOR_DOCS = re.compile(r"(^|\.)(help\.sap\.com|api\.sap\.com|workday\.com|servicenow\.com|ukg\.com|veevavault\.com|"
+                         r"veeva\.com|genesys\.cloud|mypurecloud\.com)$", re.I)
+
+
+def vendor_table(L):
+    out = ["\n## Per docs vendor\n", "| vendor | tickets | native passes/sessions | nosearch passes/sessions |", "|---|---|---|---|"]
+    for v, name in VENDOR_NAMES.items():
+        ts = {t for t in TASKS if ROW_VENDOR[t] == v}
+        cell = lambda a: f"{sum(l['pass'] for l in L if l['task_id'] in ts and l['arm'] == a and not l['void'])}/" \
+                         f"{sum(1 for l in L if l['task_id'] in ts and l['arm'] == a and not l['void'])}"
+        out.append(f"| {name} | {len(ts)} | {cell('native')} | {cell('nosearch')} |")
+    return out
+
+
+def tool_outputs(sid):
+    """[(tool, input, is_error, text)] for every WebSearch/WebFetch call in a transcript."""
+    ev = [json.loads(l) for l in (RUNS / "raw" / f"{sid}.jsonl").read_text().splitlines() if l.strip()]
+    uses, out = {}, []
+    for e in ev:
+        m = (e.get("message") or {}).get("content")
+        for c in m if isinstance(m, list) else []:
+            if c.get("type") == "tool_use":
+                uses[c["id"]] = c
+            elif c.get("type") == "tool_result" and c["tool_use_id"] in uses and uses[c["tool_use_id"]]["name"] in ("WebSearch", "WebFetch"):
+                u = uses[c["tool_use_id"]]
+                body = c["content"] if isinstance(c.get("content"), str) else json.dumps(c.get("content"))
+                out.append((u["name"], u["input"], bool(c.get("is_error")), body + "\n" + json.dumps(e.get("tool_use_result"))))
+    return out
+
+
+def audit(L):
+    """Each failed native session: was any accepted route's literal path ever in logged tool output?"""
+    out = ["\n## Audit of failed native sessions\n",
+           "Seen = every literal path segment (over 2 chars, placeholders and odata/v2 dropped) of one accepted route appears "
+           "as a whole word in the session's logged WebSearch/WebFetch result text (case-insensitive; `billingRateApplications` "
+           "does not count as `billingRateApplication`). retrieval_failure = never seen; "
+           "reading_failure = seen but answered wrong. Vendor docs domains: help.sap.com, api.sap.com, *.workday.com, "
+           "*.servicenow.com, *.ukg.com, veeva, genesys.\n",
+           "| session | class | accepted route segments seen | answer path | fetched domains | vendor-docs fetches: what came back |",
+           "|---|---|---|---|---|---|"]
+    from urllib.parse import urlsplit
+    for l in sorted((l for l in L if l["arm"] == "native" and not l["pass"] and not l["void"]), key=lambda l: l["session_id"]):
+        tools = tool_outputs(l["session_id"])
+        text = "\n".join(t[3] for t in tools).lower()
+        seen = []
+        for a in TASKS[l["task_id"]]["accepted"]:
+            segs = [re.sub(r"\(.*", "", s) for s in _segments(a["address"])]
+            segs = [s for s in segs if s != "{}" and "{" not in s and s not in ("odata", "v2") and len(s) > 2]
+            if segs and all(re.search(r"(?<![a-z0-9_])" + re.escape(s) + r"(?![a-z0-9_])", text) for s in segs):
+                seen.append("/".join(segs))
+        fetches = [t for t in tools if t[0] == "WebFetch"]
+        doms = [urlsplit(t[1].get("url", "")).hostname or "?" for t in fetches]
+        vend = []
+        for t, d in zip(fetches, doms):
+            if VENDOR_DOCS.search(d):
+                body = t[3].split("\n{", 1)[0] if not t[2] else t[3]
+                state = ("tool error" if t[2] else "HTTP error" if re.search(r"HTTP [45]\d\d|Not Found|Forbidden", body[:300])
+                         else "title only/empty" if len(body.strip()) < 150 or re.search(
+                             r"only (a |the )?(page )?title|only a title|contains no|no (actual |substantive )?(page )?content", body[:400], re.I)
+                         else "content")
+                vend.append(f"{d}: {state} ({len(body)} chars) `{re.sub(r'[|`]', ' ', body[:90]).replace(chr(10), ' ')}`")
+        out.append(f"| {l['session_id']} | {'reading_failure' if seen else 'retrieval_failure'} | {', '.join(seen) or 'none'} | "
+                   f"`{(l['answer'] or {}).get('method', '')} {(l['answer'] or {}).get('path', '')}` | {', '.join(sorted(set(doms))) or 'none'} | "
+                   f"{'; '.join(vend) or 'none'} |")
+    return out
 
 
 def fake_session(tid, result_event):
