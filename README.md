@@ -1,4 +1,4 @@
-# OB-Code-WebSearch v2: a grader bug, and Claude Code's own search on your 30 public tickets
+# OB-Code-WebSearch v2: a grader bug, and two agents' own search on your 30 public tickets
 
 Checks I ran before your v2 private run, using your public data, your `question()` text, your system prompts and your unmodified grader at `c44ebea`. By Angad ([github.com/ayeangad](https://github.com/ayeangad)).
 
@@ -11,30 +11,30 @@ Checks I ran before your v2 private run, using your public data, your `question(
 | junk in a version slot, accepted | 14 / 14 | 0 / 14 |
 | another version, or `{version}`, accepted | 14 / 14 | 14 / 14 |
 | gold answers / your `cases.jsonl` | 30 / 30, 30 | 30 / 30, 0 changed |
-| 180 real agent answers below, verdicts changed | | 0 |
+| 360 real agent answers below, verdicts changed | | 0 |
 
 `python versionfix/verify.py` reproduces the table (in the venv below). It found this by mutating every gold answer one edit at a time (`keyaudit/`).
 
-## 2. Claude Code with only its built-in search
+## 2. Two agents with only their built-in search
 
-There are two arms (built-in search and fetch, or no tools) with 3 repeats each, for 180 sessions. The plan was committed before running (`native/PREREG.md`, `10c5990`). The run took 17 minutes, at about $6.50 list price. No session saw your site, repo or Hugging Face data.
+Two coding agents, each run with its built-in web search and with no tools, 3 repeats per ticket. That gives 360 sessions. The plan was committed before running (`native/PREREG.md`, `10c5990`). No session saw your site, repo or Hugging Face data. A scan of every search result's text found none of your answer keys.
 
-| docs vendor | tickets | built-in search | no tools |
-| --- | --- | --- | --- |
-| ServiceNow | 16 | 46 / 48 | 0 / 48 |
-| UKG | 2 | 6 / 6 | 0 / 6 |
-| Veeva | 2 | 6 / 6 | 5 / 6 |
-| Genesys | 1 | 3 / 3 | 3 / 3 |
-| SAP SuccessFactors | 5 | 8 / 15 | 2 / 15 |
-| Workday | 4 | 7 / 12 | 3 / 12 |
-| **All** | **30** | **76 / 90** | **13 / 90** |
+| docs vendor | tickets | Codex CLI search | Codex no tools | Claude Code search | Claude no tools |
+| --- | --- | --- | --- | --- | --- |
+| ServiceNow | 16 | 48 / 48 | 3 / 48 | 46 / 48 | 0 / 48 |
+| UKG | 2 | 6 / 6 | 0 / 6 | 6 / 6 | 0 / 6 |
+| Veeva | 2 | 6 / 6 | 3 / 6 | 6 / 6 | 5 / 6 |
+| Genesys | 1 | 3 / 3 | 3 / 3 | 3 / 3 | 3 / 3 |
+| SAP SuccessFactors | 5 | 15 / 15 | 0 / 15 | 8 / 15 | 2 / 15 |
+| Workday | 4 | 12 / 12 | 0 / 12 | 7 / 12 | 3 / 12 |
+| **All** | **30** | **90 / 90** | **9 / 90** | **76 / 90** | **13 / 90** |
 
-- **21 of the 30 tickets are ServiceNow, UKG, Veeva and Genesys, and search clears 61 of 63 sessions there.** If your API arms do too, the 9 SAP and Workday tickets decide the ranking.
-- **The 5 SAP answer pages are on help.sap.com, whose robots.txt is `User-agent: *` / `Disallow: /`.** Under your `crawler_open` rule, would they run apart, leaving 4? The public rows don't carry `crawler_open`. Because the check in `native/pages/` obeys robots.txt, it doesn't say whether a rendering tool would find the route on those pages.
-- **8 of the 14 failed sessions never saw the route.** help.sap.com fetches returned only the page title or failed, and community.workday.com returned 404 or title-only, so the agent fell back to third-party mirrors. In the other 6, it saw the route and still answered wrong.
-- **5 tickets pass with no tools in at least 2 of 3 repeats**, despite their `why_opaque` notes. In one of them (`hard_wd_reporting_restrictions`), the question's "sends this request today" line already gives `GET /dataSources/id_hard`.
+- **The Codex CLI's own search answered every public ticket, usually with 1 or 2 searches.** Its results carry page text from a pre-crawled index ("SAP Help Portal … Crawled: 4 months ago"). On all 5 SAP tickets, the route came from help.sap.com text inside the results. Claude Code's live fetch of the same site came back with only the page title. That accounts for most of the gap on SAP and Workday (8 of Claude's 12 misses there never saw the route).
+- **21 of the 30 tickets are ServiceNow, UKG, Veeva and Genesys.** Both agents clear them (63/63 and 61/63). If your API arms do too, the 9 SAP and Workday tickets decide the ranking.
+- **The 5 SAP answer pages are on help.sap.com, whose robots.txt is `User-agent: *` / `Disallow: /`.** Under your `crawler_open` rule, would they run apart, leaving 4? The public rows don't carry `crawler_open`. Because the check in `native/pages/` obeys robots.txt, it doesn't say whether a rendering tool would find the route there.
+- **Some tickets pass with no tools, despite their `why_opaque` notes:** 5 for Claude and 3 for Codex, at 2 of 3 repeats or more. In one (`hard_wd_reporting_restrictions`), the question's "sends this request today" line already gives `GET /dataSources/id_hard`.
 
-This is a different model and loop from your arms (Claude Sonnet in Claude Code, whose tools return model-written summaries). It uses the public split only, and makes no comparison with your rows. Per-ticket results, the failure audit and deviations are in `native/RESULTS.md`.
+These are different models and loops from your arms: Claude Sonnet in Claude Code, and `gpt-6.2-sol` in the Codex CLI against your `gpt-6-sol`. It's the public split only, and there's no comparison with your rows. Details, audits and deviations are in `native/RESULTS.md` and `native/codex/RESULTS-codex.md`.
 
 ## Reproduce
 
@@ -44,7 +44,8 @@ From this repo's root:
 git clone https://github.com/openbenchmarks-labs/OB-Code-WebSearch && git -C OB-Code-WebSearch checkout c44ebea
 python -m venv .venv && .venv/bin/pip install -q -r OB-Code-WebSearch/requirements.txt && . .venv/bin/activate
 export OB_CODE_WEBSEARCH=$PWD/OB-Code-WebSearch
-python native/grade.py table        # every number in section 2, from the committed native/runs/
+python native/grade.py table        # the Claude Code columns, from native/runs/
+(cd native/codex && python grade_codex.py table)   # the Codex columns
 python native/grade.py checks       # gold answers 30/30, garbage 0/30
 python versionfix/verify.py         # the table in section 1
 ```
