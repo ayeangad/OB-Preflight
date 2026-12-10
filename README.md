@@ -17,7 +17,7 @@ Checks I ran before your v2 private run, using your public data, your `question(
 
 ## 2. Two agents with only their built-in search
 
-Two coding agents, each run with its built-in web search and with no search tools, 3 repeats per ticket. That gives 360 sessions. The plan was committed before running (`native/PREREG.md`, `10c5990`). No session saw your site, repo or Hugging Face data. A scan of every search result's text found no copy of your site, repo or dataset, and no task ids.
+Two coding agents, each run with its built-in web search and with no search tools, 3 repeats per ticket. That gives 360 sessions. The plan was committed before the Claude Code run (`native/PREREG.md`, `10c5990`), and the Codex run used the same protocol. No session saw your site, repo or Hugging Face data. A scan of every search result's text found no copy of your site, repo or dataset, and no task ids.
 
 | docs vendor | tickets | Codex CLI search | Codex no search | Claude Code search | Claude no search |
 | --- | --- | --- | --- | --- | --- |
@@ -29,7 +29,7 @@ Two coding agents, each run with its built-in web search and with no search tool
 | Workday | 4 | 12 / 12 | 0 / 12 | 7 / 12 | 3 / 12 |
 | **All** | **30** | **90 / 90** | **9 / 90** | **76 / 90** | **13 / 90** |
 
-- **The Codex CLI's own search answered every public ticket, usually with 1 or 2 searches.** Its results carry page text from a pre-crawled index ("SAP Help Portal … Crawled: 4 months ago"). On the SAP tickets, the route came from help.sap.com text, mostly inside the search results themselves. Claude Code's live fetches of the same site returned only the page title, an empty summary, or an error. That accounts for most of the gap on SAP and Workday (8 of Claude's 12 misses there never saw the route).
+- **The Codex CLI's own search answered every public ticket, usually with 1 or 2 searches.** Its results carry page text from a pre-crawled index (for example "SAP Help Portal … Crawled: 5 months ago"). On the SAP tickets, the route came from help.sap.com text, mostly inside the search results themselves. Claude Code's live fetches of the same site returned only the page title, an empty summary, or an error. That accounts for most of the gap on SAP and Workday (8 of Claude's 12 misses there never saw the route).
 - **21 of the 30 tickets are ServiceNow, UKG, Veeva and Genesys.** Both agents pass nearly all of them (63/63 and 61/63). If your API arms do too, the 9 SAP and Workday tickets decide the ranking.
 - **The 5 SAP answer pages are on help.sap.com, whose robots.txt disallows everything except the Googlebot family.** Under your `crawler_open` rule, would they run apart, leaving 4? The public rows don't carry `crawler_open`. Because the check in `native/pages/` obeys robots.txt, it doesn't say whether a rendering tool would find the route there.
 - **Some tickets pass with no search, despite their `why_opaque` notes:** 5 for Claude and 3 for Codex, at 2 of 3 repeats or more. In one (`hard_wd_reporting_restrictions`), the question's "sends this request today" line already gives `GET /dataSources/id_hard`.
