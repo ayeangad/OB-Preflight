@@ -73,8 +73,9 @@ other = [v for k, v in mut if k == "other"]
 check(f"other mutants ({len(other)}) verdict changes", sum(o != n for o, n in other), 0)
 
 tasks = {t["task_id"]: t for t in json.loads((ROOT / "native/runs/tasks.json").read_text())}
-real = jl(ROOT / "native/runs/results.jsonl")
-rg = lambda J, l: l["answer"] is not None and J["checks"].grade(tasks[l["task_id"]]["accepted"], json.dumps(l["answer"]))
+real = jl(ROOT / "native/runs/results.jsonl") + jl(ROOT / "native/codex/runs/results.jsonl")  # Claude Code, then Codex
+ans = lambda a: a if isinstance(a, str) else json.dumps(a)
+rg = lambda J, l: l["answer"] is not None and J["checks"].grade(tasks[l["task_id"]]["accepted"], ans(l["answer"]))
 pairs = [(rg(OLD, l), rg(NEW, l)) for l in real]
 print(f"     real answers passing: original {sum(o for o, n in pairs)}, patched {sum(n for o, n in pairs)}")
 check(f"real answers ({len(real)}) verdict changes", sum(o != n for o, n in pairs), 0)

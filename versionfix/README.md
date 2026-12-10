@@ -13,6 +13,6 @@
 | version slot -> other version (`v2` -> `v1`), accepted | 14/14 | 14/14 |
 | `{placeholder}` slot -> other text, accepted | 16/16 | 16/16 |
 | every other mutant from `reports/keyaudit.json`, verdict changes | - | 0 of 342 |
-| 180 real answers (`native/runs`), verdict changes | - | 0 (89 pass either way) |
+| 360 real answers (`native/runs`, `native/codex/runs`), verdict changes | - | 0 (188 pass either way) |
 
 `verify.py` applies `fix.patch` to a temp copy of the vendored judge (or `$OB_CODE_WEBSEARCH/judge`) and exits 1 if any number differs.
