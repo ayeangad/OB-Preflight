@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OB-Code-WebSearch v2: 90/90 with built-in search, and a grader fix</title>
+<meta name="description" content="For the Openbenchmarks team: Codex's built-in search passes 90/90 on the OB-Code-WebSearch v2 public tickets, and a version-slot bug in the grader, with a 4-line fix.">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/style.css">
+<script>
+  (function () {
+    var t = null; try { t = localStorage.getItem('obsite-theme'); } catch (e) {}
+    if (t !== 'dark' && t !== 'light') t = (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+
+<header class="top wrap">
+  <p class="top-id"><span class="mono">OB-Code-WebSearch v2</span>, 30 public tickets</p>
+  <button class="theme" id="theme" type="button" aria-pressed="false"><span class="theme-dot" aria-hidden="true"></span><span id="theme-lbl">Dark</span></button>
+</header>
+
+<main id="main">
+
+<section class="hero wrap" aria-labelledby="h-hero">
+  <h1 id="h-hero" class="hero-h">
+    <span class="hero-num">90/90</span>
+    <span class="hero-sub">Codex&rsquo;s built-in search, on your <span class="nw">OB-Code-WebSearch&nbsp;v2</span> public tickets.</span>
+  </h1>
+
+  <div class="hero-row">
+    <figure class="hero-sheet">
+      <svg id="hero-sheet" class="sheet-svg" role="img" aria-label="90 of 90 sessions passed: 30 tickets, 3 repeats each, every bubble filled."></svg>
+      <figcaption>30 tickets by 3 repeats. Filled: passed by your unmodified grader.</figcaption>
+    </figure>
+    <dl class="hero-others">
+      <div><dt>Claude Code, built-in search</dt><dd>76/90</dd></div>
+      <div><dt>Claude Code, no search</dt><dd>13/90</dd></div>
+      <div><dt>Codex, no search</dt><dd>9/90</dd></div>
+    </dl>
+  </div>
+
+  <p class="hero-q">With your McNemar tiers, any arm at 85/90 or better ties it. <strong>Is v2 heading where Company&nbsp;News went?</strong></p>
+</section>
+
+<section class="gap wrap" aria-labelledby="h-gap">
+  <div class="gap-head">
+    <h2 id="h-gap">Nine tickets could decide the ranking.</h2>
+    <p>Both agents pass nearly all of the other 21. On SAP and Workday, Codex&rsquo;s pre-crawled index returned the route text; Claude Code&rsquo;s live fetches of help.sap.com got titles, empty summaries or errors. help.sap.com&rsquo;s robots.txt admits only Googlebot. Do the 5 SAP tickets survive <span class="mono">crawler_open</span>?</p>
+  </div>
+
+  <div class="arms" role="group" aria-label="Highlight one arm">
+    <button type="button" class="arm-btn" data-arm="all" aria-pressed="true">All four</button>
+    <button type="button" class="arm-btn" data-arm="cs" aria-pressed="false">Codex, search</button>
+    <button type="button" class="arm-btn" data-arm="ks" aria-pressed="false">Claude Code, search</button>
+    <button type="button" class="arm-btn" data-arm="kn" aria-pressed="false">Claude Code, no search</button>
+    <button type="button" class="arm-btn" data-arm="cn" aria-pressed="false">Codex, no search</button>
+  </div>
+
+  <figure class="board">
+    <div id="board" class="board-svg"></div>
+    <figcaption id="board-cap" class="board-cap" aria-live="polite">Hover or tap a ticket to read its sessions.</figcaption>
+  </figure>
+
+  <table class="sr-only">
+    <caption>Passes by arm and ticket group</caption>
+    <thead><tr><th>Arm</th><th>ServiceNow, UKG, Veeva, Genesys (21 tickets)</th><th>SAP SuccessFactors and Workday (9 tickets)</th><th>All 30</th></tr></thead>
+    <tbody>
+      <tr><th>Codex, search</th><td>63/63</td><td>27/27</td><td>90/90</td></tr>
+      <tr><th>Claude Code, search</th><td>61/63</td><td>15/27</td><td>76/90</td></tr>
+      <tr><th>Claude Code, no search</th><td>8/63</td><td>5/27</td><td>13/90</td></tr>
+      <tr><th>Codex, no search</th><td>9/63</td><td>0/27</td><td>9/90</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="bug wrap" aria-labelledby="h-bug">
+  <div class="bug-head">
+    <h2 id="h-bug">Your grader reads junk as a version.</h2>
+    <p><span class="mono">judge/checks.py:277</span> makes <span class="mono">v2</span> a free slot, so any text passes there, on 14 of 30 answer keys. Found by mutating every gold answer one edit at a time: 372 mutants.</p>
+  </div>
+
+  <div class="bug-grid">
+    <div class="demo">
+      <p class="demo-key"><span class="demo-lbl">Answer key, <span class="mono">sf_get_pm_form_sections</span></span>
+        <code class="path">GET /odata/<b>v2</b>/FormPMReviewContentDetail(formContentId={formcontent},formDataId={formdata})</code></p>
+
+      <label class="demo-lbl" for="demo-in">Answer</label>
+      <div class="demo-field">
+        <span class="mono demo-pre">GET</span>
+        <input id="demo-in" class="mono" type="text" spellcheck="false" autocomplete="off" autocapitalize="off"
+          value="/odata/keyauditx/FormPMReviewContentDetail(formContentId={formContentId},formDataId={formDataId})">
+      </div>
+      <div class="chips" role="group" aria-label="Try a version segment">
+        <button type="button" class="chip" data-v="v2">v2</button>
+        <button type="button" class="chip" data-v="v1">v1</button>
+        <button type="button" class="chip" data-v="{version}">{version}</button>
+        <button type="button" class="chip" data-v="keyauditx" aria-pressed="true">keyauditx</button>
+      </div>
+
+      <div class="verdicts" aria-live="polite">
+        <div class="verdict" id="v-old"><span class="v-who">Grader at <span class="mono">c44ebea</span></span><span class="v-out" id="v-old-out">Accepted</span></div>
+        <div class="verdict" id="v-new"><span class="v-who">With the patch</span><span class="v-out" id="v-new-out">Rejected</span></div>
+      </div>
+    </div>
+
+    <div class="patch">
+      <p class="patch-head"><span class="mono">versionfix/fix.patch</span><span>+7 &minus;4, four lines of code</span></p>
+<pre class="diff" tabindex="0" aria-label="The patch to judge/checks.py"><code><span class="d-h">@@ -274,9 +274,10 @@</span><span class="d-m">-        free = re.fullmatch(r'\{[^}]*\}|v\d+(\.\d+)?', s)</span><span class="d-p">+        free = re.fullmatch(r'\{[^}]*\}', s)</span><span class="d-c">         if s:</span><span class="d-m">-            out.append('{}' if free else s.lower())</span><span class="d-p">+            # an API version matches another version (v1 for v2), not any text</span><span class="d-p">+            out.append('{}' if free else re.sub(r'^v\d+(\.\d+)?$', 'v#', s.lower()))</span><span class="d-h">@@ -308,8 +309,10 @@</span><span class="d-m">-    # (Entity_{templateId}); the agent's own placeholder matches only a placeholder</span><span class="d-m">-    return len(got) == len(want) and all(a == b or b == '{}' or ('{' in b and re.fullmatch(_part(b), a))</span><span class="d-p">+    # (Entity_{templateId}); the agent's own placeholder matches only a placeholder, or a version, as docs write</span><span class="d-p">+    # /api/{version}/ for /api/v24.1/</span><span class="d-p">+    return len(got) == len(want) and all(a == b or b == '{}' or (b == 'v#' and a == '{}')</span><span class="d-p">+                                         or ('{' in b and re.fullmatch(_part(b), a))</span></code></pre>
+      <p class="patch-note">Changed lines only, as in the patch file.</p>
+    </div>
+  </div>
+
+  <dl class="ledger ledger-bug">
+    <div><dt>Junk in a version slot, accepted (was 14/14)</dt><dd>0/14</dd></div>
+    <div><dt><span class="mono">v1</span> for <span class="mono">v2</span>, or <span class="mono">{version}</span>, still accepted</dt><dd>14/14</dd></div>
+    <div><dt>Gold answers accepted</dt><dd>30/30</dd></div>
+    <div><dt>Verdicts changed in 360 real sessions</dt><dd>0</dd></div>
+  </dl>
+</section>
+
+<section class="rigor wrap" aria-labelledby="h-rigor">
+  <h2 id="h-rigor" class="sr-only">How it was measured</h2>
+  <dl class="ledger">
+    <div><dt>Pre-registered</dt><dd>Plan committed before the Claude Code run; Codex reused it.</dd></div>
+    <div><dt>Controls</dt><dd>Gold answers 30/30. Garbage 0/30.</dd></div>
+    <div><dt>Leaks</dt><dd>0 voids in 360 sessions.</dd></div>
+    <div><dt>Hand re-grades</dt><dd>15/15 agree with your grader.</dd></div>
+    <div><dt>Reproducible</dt><dd>From a fresh clone at <span class="mono">c44ebea</span>.</dd></div>
+  </dl>
+  <p class="fine">Exact McNemar, two-sided, &alpha;&nbsp;=&nbsp;0.05, paired by session: 90/90 against 85/90 gives p&nbsp;=&nbsp;0.0625; against Claude Code search, p&nbsp;&asymp;&nbsp;0.0001.
+  <br>Limits: public tickets only; <span class="mono">gpt-6.2-sol</span> (your arm: <span class="mono">gpt-6-sol</span>) and Claude Sonnet, in their own agent loops; nothing about the private set.</p>
+</section>
+
+<section class="ask wrap" aria-labelledby="h-ask">
+  <h2 id="h-ask" class="ask-h">Would love to contribute to Openbenchmarks.</h2>
+  <div class="contact">
+    <ul>
+      <li><a href="https://github.com/ayeangad/OB-Preflight">github.com/ayeangad/OB-Preflight</a></li>
+      <li><a href="https://ayeangad.xyz">ayeangad.xyz</a></li>
+      <li><a href="mailto:contact.angadsankhla@gmail.com">contact.angadsankhla@gmail.com</a></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot wrap">
+  <p>Angad, Pune</p>
+  <p>Every number here comes from the repo&rsquo;s run logs and reports.</p>
+</footer>
+
+<noscript><style>.arms,.board,.chips,.verdicts{display:none}</style></noscript>
+<script src="assets/data.js"></script>
+<script src="assets/grader.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
