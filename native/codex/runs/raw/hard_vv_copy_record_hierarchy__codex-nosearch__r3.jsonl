@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"01a25d7a-586e-71e3-8352-d89c5c29a394"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"{\n  \"method\": \"POST\",\n  \"path\": \"/api/{version}/vobjects/{object_name}/{record_id}/actions/deepcopy\",\n  \"operation\": \"\",\n  \"fields\": [\"overrides={}\"]\n}"}}
+{"type":"turn.completed","usage":{"input_tokens":4709,"cached_input_tokens":0,"cache_write_input_tokens":0,"output_tokens":214,"reasoning_output_tokens":156}}

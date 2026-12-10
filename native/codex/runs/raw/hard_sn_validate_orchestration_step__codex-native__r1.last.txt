@@ -1,0 +1,11 @@
+{
+  "method": "GET",
+  "path": "/api/sn_devops/v1/devops/orchestration/stepMapping",
+  "operation": "",
+  "fields": [
+    "toolId",
+    "orchestrationTaskName",
+    "orchestrationTaskURL",
+    "toolType=jenkins"
+  ]
+}

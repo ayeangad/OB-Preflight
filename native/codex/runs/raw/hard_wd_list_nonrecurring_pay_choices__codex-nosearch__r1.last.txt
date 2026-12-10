@@ -1,0 +1,1 @@
+{"method":"GET","path":"/compensation/v3/values/oneTimePaymentGroup/{promptQualifier}","operation":"","fields":[]}

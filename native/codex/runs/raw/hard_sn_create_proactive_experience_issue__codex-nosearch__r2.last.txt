@@ -1,0 +1,6 @@
+{
+  "method": "POST",
+  "path": "/api/sn_srf/self_remediation/experience_issue/create",
+  "operation": "",
+  "fields": []
+}

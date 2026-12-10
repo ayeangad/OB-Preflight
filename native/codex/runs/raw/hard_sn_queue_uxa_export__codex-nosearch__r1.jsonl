@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"01a25d75-2b26-7ab0-baf3-ca3c47d37378"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"{\n  \"method\": \"POST\",\n  \"path\": \"/api/now/uxanalytics/export\",\n  \"operation\": \"\",\n  \"fields\": [\n    \"start_date=2025-01-01\",\n    \"end_date=2025-01-31\",\n    \"event_type=click\",\n    \"experience_type=workspace\",\n    \"fields=event_name,timestamp,anonymous_user_id\"\n  ]\n}"}}
+{"type":"turn.completed","usage":{"input_tokens":4725,"cached_input_tokens":4480,"cache_write_input_tokens":0,"output_tokens":351,"reasoning_output_tokens":254}}

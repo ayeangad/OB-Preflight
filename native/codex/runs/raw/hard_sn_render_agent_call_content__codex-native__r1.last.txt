@@ -1,0 +1,6 @@
+{
+  "method": "GET",
+  "path": "/api/sn_cti_core/cti_api/call_analysis/{interaction_sys_id}",
+  "operation": "",
+  "fields": []
+}

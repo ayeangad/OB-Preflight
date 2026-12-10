@@ -1,0 +1,6 @@
+{
+  "method": "GET",
+  "path": "/api/sn_customerservice/case/{id}/choices/{field_name}",
+  "operation": "",
+  "fields": []
+}

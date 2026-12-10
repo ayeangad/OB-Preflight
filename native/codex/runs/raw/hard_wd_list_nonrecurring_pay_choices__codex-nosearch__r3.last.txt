@@ -1,0 +1,6 @@
+{
+  "method": "GET",
+  "path": "/compensation/v3/values/oneTimePaymentsGroup/{name}",
+  "operation": "",
+  "fields": []
+}

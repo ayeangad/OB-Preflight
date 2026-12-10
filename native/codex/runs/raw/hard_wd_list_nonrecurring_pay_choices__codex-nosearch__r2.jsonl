@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"01a25d79-32a9-7ef3-a628-6358e848c1b3"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"{\n  \"method\": \"GET\",\n  \"path\": \"/compensation/v3/values/nonRecurringCompensation/{prompt}\",\n  \"operation\": \"\",\n  \"fields\": []\n}"}}
+{"type":"turn.completed","usage":{"input_tokens":4691,"cached_input_tokens":0,"cache_write_input_tokens":0,"output_tokens":399,"reasoning_output_tokens":350}}

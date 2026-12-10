@@ -1,0 +1,6 @@
+{
+  "method": "GET",
+  "path": "/odata/v2/BenefitInsurancePlan",
+  "operation": "",
+  "fields": ["$top=1", "$format=json"]
+}

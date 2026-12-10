@@ -1,0 +1,6 @@
+{
+  "method": "PATCH",
+  "path": "/api/now/wrapup/segment/{segment_id}",
+  "operation": "",
+  "fields": ["wrap_up_code", "wrap_up_notes"]
+}

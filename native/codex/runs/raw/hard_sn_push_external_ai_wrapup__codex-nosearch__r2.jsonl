@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"01a25d78-bf7a-76d0-b048-062ee5f39a0e"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"{\n  \"method\": \"PATCH\",\n  \"path\": \"/api/now/wrapup/segment/{segment_id}\",\n  \"operation\": \"\",\n  \"fields\": [\"wrap_up_code\", \"wrap_up_notes\"]\n}"}}
+{"type":"turn.completed","usage":{"input_tokens":4712,"cached_input_tokens":0,"cache_write_input_tokens":0,"output_tokens":199,"reasoning_output_tokens":142}}

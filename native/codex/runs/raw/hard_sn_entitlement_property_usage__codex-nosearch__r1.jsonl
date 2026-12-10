@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"01a25d74-e3c4-75a3-b287-2449d3010e58"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"{\n  \"method\": \"GET\",\n  \"path\": \"/api/sn_ent_verify/verifyentitlements/entitlementattribute/{sys_id}\",\n  \"operation\": \"\",\n  \"fields\": []\n}"}}
+{"type":"turn.completed","usage":{"input_tokens":4706,"cached_input_tokens":0,"cache_write_input_tokens":0,"output_tokens":278,"reasoning_output_tokens":226}}

@@ -1,0 +1,6 @@
+{
+  "method": "POST",
+  "path": "/api/now/v1/clotho/ingest",
+  "operation": "",
+  "fields": ["{existingPayload}"]
+}

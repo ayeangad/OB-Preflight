@@ -1,0 +1,6 @@
+{
+  "method": "GET",
+  "path": "/api/sn_customerservice/case/{id}/lookup/{field}",
+  "operation": "",
+  "fields": []
+}

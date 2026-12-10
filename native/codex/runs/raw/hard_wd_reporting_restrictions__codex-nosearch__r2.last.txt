@@ -1,0 +1,6 @@
+{
+  "method": "GET",
+  "path": "/dataSources/{ID}/filters",
+  "operation": "",
+  "fields": []
+}

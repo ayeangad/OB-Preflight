@@ -1,0 +1,12 @@
+{
+  "method": "POST",
+  "path": "/api/sn_ni_adv/dcim/feed/{vendorname}",
+  "operation": "",
+  "fields": [
+    "type=metered-power",
+    "data.ibx={datacenterName}",
+    "data.kilowattHour.value={reading}",
+    "data.kilowattHour.unit=kWh",
+    "data.readingTime={readingTime}"
+  ]
+}

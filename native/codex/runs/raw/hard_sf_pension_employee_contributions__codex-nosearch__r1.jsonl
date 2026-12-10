@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"01a25d74-8fba-79c0-a04d-11ffa0e85779"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"{\n  \"method\": \"GET\",\n  \"path\": \"/odata/v2/BenefitPensionEmployeeContribution\",\n  \"operation\": \"\",\n  \"fields\": []\n}"}}
+{"type":"turn.completed","usage":{"input_tokens":4708,"cached_input_tokens":0,"cache_write_input_tokens":0,"output_tokens":117,"reasoning_output_tokens":71}}

@@ -1,0 +1,10 @@
+{
+  "method": "PUT",
+  "path": "/api/now/wrapup/segment/update/ai",
+  "operation": "",
+  "fields": [
+    "segment_sys_id={segment_sys_id}",
+    "ai_wrap_up_code={ai_wrap_up_code}",
+    "ai_notes={ai_notes}"
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "method": "GET",
+  "path": "/api/{version}/metadata/objects/documents/annotations/types/{annotation_type}",
+  "operation": "",
+  "fields": []
+}

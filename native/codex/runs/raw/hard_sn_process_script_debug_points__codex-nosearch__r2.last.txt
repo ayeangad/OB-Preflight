@@ -1,0 +1,6 @@
+{
+  "method": "POST",
+  "path": "/api/now/js/debugpoints",
+  "operation": "",
+  "fields": ["{json}"]
+}

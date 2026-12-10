@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"01a25d79-aec0-7952-9088-c181b7d5feda"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"{\n  \"method\": \"DELETE\",\n  \"path\": \"/api/sn_service_graph/sg_services/app_service/{name}/{environment}/{version}\",\n  \"operation\": \"\",\n  \"fields\": []\n}"}}
+{"type":"turn.completed","usage":{"input_tokens":4701,"cached_input_tokens":4480,"cache_write_input_tokens":0,"output_tokens":215,"reasoning_output_tokens":163}}

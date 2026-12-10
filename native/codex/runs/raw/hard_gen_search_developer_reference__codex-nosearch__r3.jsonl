@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"01a25d79-4c85-7520-b3cf-ef89d4956fd2"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"{\"method\":\"POST\",\"path\":\"/api/v2/documentation/search\",\"operation\":\"\",\"fields\":[\"query\",\"pageSize\",\"pageNumber\",\"sortBy=relevance\",\"sortOrder\"]}"}}
+{"type":"turn.completed","usage":{"input_tokens":4709,"cached_input_tokens":4480,"cache_write_input_tokens":0,"output_tokens":353,"reasoning_output_tokens":305}}

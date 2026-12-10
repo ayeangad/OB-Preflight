@@ -1,0 +1,12 @@
+{
+  "method": "POST",
+  "path": "/api/now/uxanalytics/export",
+  "operation": "",
+  "fields": [
+    "startDate=2025-01-01",
+    "endDate=2025-01-31",
+    "eventType=click",
+    "experienceType=workspace",
+    "fields=eventName,timestamp,anonymousUserId"
+  ]
+}

@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"01a25d78-d58f-7d90-ac20-5f2edcb125d5"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"{\n  \"method\": \"GET\",\n  \"path\": \"/api/sn_cti_core/cti_api/agent_calls/{agent_call_id}/transcript\",\n  \"operation\": \"\",\n  \"fields\": []\n}"}}
+{"type":"turn.completed","usage":{"input_tokens":4704,"cached_input_tokens":0,"cache_write_input_tokens":0,"output_tokens":190,"reasoning_output_tokens":134}}

@@ -1,0 +1,6 @@
+{
+  "method": "GET",
+  "path": "/odata/v2/FormObjective(formContentId=formcontent_hardL,formDataId=formdata_hardL,itemId={itemId}L,sectionIndex={sectionIndex})",
+  "operation": "",
+  "fields": ["$format=json"]
+}

@@ -1,0 +1,6 @@
+{
+  "method": "PUT",
+  "path": "/api/sn_cdm/snapshots/publish",
+  "operation": "",
+  "fields": ["appName", "deployableName", "name"]
+}

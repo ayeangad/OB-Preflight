@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"01a25d79-948c-7522-b5f9-4a6b45e73fe9"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"{\n  \"method\": \"POST\",\n  \"path\": \"/api/sn_srf/self_remediation/experience_issue/create\",\n  \"operation\": \"\",\n  \"fields\": []\n}"}}
+{"type":"turn.completed","usage":{"input_tokens":4709,"cached_input_tokens":0,"cache_write_input_tokens":0,"output_tokens":46,"reasoning_output_tokens":0}}

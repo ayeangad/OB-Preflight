@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"01a25d79-e0c8-7691-af5a-7d9ad019aea8"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"{\n  \"method\": \"POST\",\n  \"path\": \"/api/sn_cdm/snapshots/snapshot/publish\",\n  \"operation\": \"\",\n  \"fields\": [\n    \"application_name={application_name}\",\n    \"deployable_name={deployable_name}\",\n    \"snapshot_name={snapshot_name}\"\n  ]\n}"}}
+{"type":"turn.completed","usage":{"input_tokens":4733,"cached_input_tokens":4480,"cache_write_input_tokens":0,"output_tokens":218,"reasoning_output_tokens":142}}

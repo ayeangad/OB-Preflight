@@ -1,0 +1,10 @@
+{
+  "method": "GET",
+  "path": "/api/sn_cdm/policies/mappings/inputs",
+  "operation": "",
+  "fields": [
+    "applicationId={applicationId}",
+    "deployableId={deployableId}",
+    "policyId={policyId}"
+  ]
+}

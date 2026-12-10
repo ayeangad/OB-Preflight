@@ -1,0 +1,6 @@
+{
+  "method": "PUT",
+  "path": "/api/sn_cdm/versions/publish",
+  "operation": "",
+  "fields": ["name", "sharedComponentName", "sharedLibraryName"]
+}

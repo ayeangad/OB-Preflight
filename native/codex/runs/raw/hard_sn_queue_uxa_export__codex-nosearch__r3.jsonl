@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"01a25d7a-0c5e-7ea1-86bb-61ea93126d33"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"{\n  \"method\": \"POST\",\n  \"path\": \"/api/sn_analytics/analytics_data_export/export\",\n  \"operation\": \"\",\n  \"fields\": [\n    \"start_date=2025-01-01\",\n    \"end_date=2025-01-31\",\n    \"event_type=click\",\n    \"experience_type=workspace\",\n    \"fields=event_name,timestamp,anonymous_user_id\"\n  ]\n}"}}
+{"type":"turn.completed","usage":{"input_tokens":4725,"cached_input_tokens":4480,"cache_write_input_tokens":0,"output_tokens":402,"reasoning_output_tokens":303}}

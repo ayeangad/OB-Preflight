@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"01a25d7a-6754-7fb1-af13-4c6f6823fb48"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"{\n  \"method\": \"GET\",\n  \"path\": \"/api/{version}/metadata/objects/documents/annotations/{annotation_type}\",\n  \"operation\": \"\",\n  \"fields\": []\n}"}}
+{"type":"turn.completed","usage":{"input_tokens":4713,"cached_input_tokens":4480,"cache_write_input_tokens":0,"output_tokens":188,"reasoning_output_tokens":137}}

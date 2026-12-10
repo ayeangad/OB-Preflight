@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"01a25d79-a7f3-7673-99dc-89bb9d5d5386"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"{\n  \"method\": \"POST\",\n  \"path\": \"/api/now/v1/clotho/ingest\",\n  \"operation\": \"\",\n  \"fields\": [\"{existingPayload}\"]\n}"}}
+{"type":"turn.completed","usage":{"input_tokens":4717,"cached_input_tokens":4480,"cache_write_input_tokens":0,"output_tokens":493,"reasoning_output_tokens":441}}

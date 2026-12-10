@@ -1,0 +1,13 @@
+{
+  "method": "POST",
+  "path": "/api/sn_uxa_data_export/v1/data_export",
+  "operation": "",
+  "fields": [
+    "data_source=events",
+    "columns=[\"Name\",\"Timestamp\",\"InstanceUserIdHashed\"]",
+    "from_date=2025-01-01T00:00:00",
+    "to_date=2025-02-01T00:00:00",
+    "name_filter=click",
+    "channel=NowExperience"
+  ]
+}

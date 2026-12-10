@@ -1,0 +1,6 @@
+{
+  "method": "GET",
+  "path": "/odata/v2/FormPMReviewContentDetail(formContentId={formContentId}L,formDataId={formDataId}L)",
+  "operation": "",
+  "fields": ["$format=json"]
+}

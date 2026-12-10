@@ -1,0 +1,6 @@
+{
+  "method": "DELETE",
+  "path": "/api/sn_service_graph/sg_services/app_service/{name}/{environment}/{version}",
+  "operation": "",
+  "fields": []
+}

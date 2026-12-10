@@ -1,0 +1,31 @@
+{
+ "type": "object",
+ "properties": {
+  "method": {
+   "type": "string",
+   "description": "HTTP method: GET, POST, PUT, PATCH or DELETE."
+  },
+  "path": {
+   "type": "string",
+   "description": "Address path after the host, as the docs write it; a value the caller supplies as {name}."
+  },
+  "operation": {
+   "type": "string",
+   "description": "For SOAP, the request element (for example Get_Workers_Request); empty otherwise."
+  },
+  "fields": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   },
+   "description": "Query parameters or body fields (SOAP: request elements) the ticket needs sent, as name, or name=value when the ticket or the docs fix the value (for example $expand=someNavigation); empty if none."
+  }
+ },
+ "required": [
+  "method",
+  "path",
+  "operation",
+  "fields"
+ ],
+ "additionalProperties": false
+}

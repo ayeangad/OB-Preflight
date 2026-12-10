@@ -1,0 +1,6 @@
+{
+  "method": "POST",
+  "path": "/api/now/v1/clotho/putRealtime",
+  "operation": "",
+  "fields": ["table=cmdb_ci_datacenter", "sys_id", "metric=metered_power", "data"]
+}

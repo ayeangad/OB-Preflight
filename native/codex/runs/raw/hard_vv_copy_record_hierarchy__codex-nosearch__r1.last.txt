@@ -1,0 +1,6 @@
+{
+  "method": "POST",
+  "path": "/api/{version}/vobjects/{object_name}/{object_record_id}/actions/deep_copy",
+  "operation": "",
+  "fields": ["overrides={}"]
+}

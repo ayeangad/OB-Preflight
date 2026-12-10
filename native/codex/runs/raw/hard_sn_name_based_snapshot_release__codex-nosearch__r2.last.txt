@@ -1,0 +1,10 @@
+{
+  "method": "POST",
+  "path": "/api/sn_cdm/snapshots/snapshot/publish",
+  "operation": "",
+  "fields": [
+    "application_name={application_name}",
+    "deployable_name={deployable_name}",
+    "snapshot_name={snapshot_name}"
+  ]
+}

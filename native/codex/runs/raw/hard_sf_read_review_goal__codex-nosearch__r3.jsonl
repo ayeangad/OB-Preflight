@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"01a25d79-8db9-7021-b1ba-be0b9bc5ee8d"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"{\n  \"method\": \"GET\",\n  \"path\": \"/odata/v2/FormPMReviewGoal(formContentId=formcontent_hardL,formDataId=formdata_hardL,itemId={itemId},sectionIndex={sectionIndex})\",\n  \"operation\": \"\",\n  \"fields\": []\n}"}}
+{"type":"turn.completed","usage":{"input_tokens":4736,"cached_input_tokens":0,"cache_write_input_tokens":0,"output_tokens":277,"reasoning_output_tokens":204}}

@@ -1,0 +1,6 @@
+{
+  "method": "GET",
+  "path": "/odata/v2/FormJobDescSection(formDataId={formDataId}L,formContentId={formContentId}L,sectionIndex={sectionIndex})",
+  "operation": "",
+  "fields": ["$format=json"]
+}

@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"01a25d79-b043-7b01-8814-102f23b0e9b4"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"{\"method\":\"DELETE\",\"path\":\"/api/now/attachment/{sys_id}/attributes\",\"operation\":\"\",\"fields\":[]}"}}
+{"type":"turn.completed","usage":{"input_tokens":4711,"cached_input_tokens":4480,"cache_write_input_tokens":0,"output_tokens":77,"reasoning_output_tokens":41}}

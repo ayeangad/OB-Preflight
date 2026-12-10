@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"01a25d78-f4d2-7ba2-832a-d571beda8f34"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"{\n  \"method\": \"POST\",\n  \"path\": \"/api/v1/scheduling/assignments/report\",\n  \"operation\": \"\",\n  \"fields\": [\"locations\", \"positions\", \"dateRange\"]\n}"}}
+{"type":"turn.completed","usage":{"input_tokens":4726,"cached_input_tokens":4480,"cache_write_input_tokens":0,"output_tokens":416,"reasoning_output_tokens":361}}

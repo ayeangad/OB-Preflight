@@ -1,0 +1,6 @@
+{
+  "method": "POST",
+  "path": "/api/v1/commons/positions/assignment_report",
+  "operation": "",
+  "fields": ["locations", "positions", "dateRange"]
+}

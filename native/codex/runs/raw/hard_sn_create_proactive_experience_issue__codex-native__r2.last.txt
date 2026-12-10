@@ -1,0 +1,6 @@
+{
+  "method": "POST",
+  "path": "/api/sn_pren/self_remediation/experience_issue/create",
+  "operation": "",
+  "fields": ["endpoint", "issue_code", "provider"]
+}

@@ -1,0 +1,6 @@
+{
+  "method": "GET",
+  "path": "/odata/v2/FormPMReviewGoal(formContentId=formcontent_hardL,formDataId=formdata_hardL,itemId={itemId},sectionIndex={sectionIndex})",
+  "operation": "",
+  "fields": []
+}

@@ -1,0 +1,6 @@
+{
+  "method": "GET",
+  "path": "/api/now/js/debugpoints/{table}/{sys_id}/{field}",
+  "operation": "",
+  "fields": []
+}

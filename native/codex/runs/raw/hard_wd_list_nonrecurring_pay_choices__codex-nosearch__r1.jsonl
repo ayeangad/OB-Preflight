@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"01a25d75-974e-7eb2-ad1c-91b8246dc346"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"{\"method\":\"GET\",\"path\":\"/compensation/v3/values/oneTimePaymentGroup/{promptQualifier}\",\"operation\":\"\",\"fields\":[]}"}}
+{"type":"turn.completed","usage":{"input_tokens":4691,"cached_input_tokens":0,"cache_write_input_tokens":0,"output_tokens":396,"reasoning_output_tokens":355}}

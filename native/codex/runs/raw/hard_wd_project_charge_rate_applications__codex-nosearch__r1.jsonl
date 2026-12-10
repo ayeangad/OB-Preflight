@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"01a25d75-a55e-7b22-9e93-43aa66a32c24"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"{\"method\":\"GET\",\"path\":\"/revenue/v1/billableTransactions/{ID}/billingRateResults\",\"operation\":\"\",\"fields\":[]}"}}
+{"type":"turn.completed","usage":{"input_tokens":4712,"cached_input_tokens":0,"cache_write_input_tokens":0,"output_tokens":85,"reasoning_output_tokens":45}}

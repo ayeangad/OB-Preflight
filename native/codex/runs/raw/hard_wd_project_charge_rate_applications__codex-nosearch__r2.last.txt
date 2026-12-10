@@ -1,0 +1,1 @@
+{"method":"GET","path":"/revenue/v1/billableTransactions/{ID}/billingRateResults","operation":"","fields":[]}

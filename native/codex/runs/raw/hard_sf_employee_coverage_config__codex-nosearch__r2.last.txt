@@ -1,0 +1,6 @@
+{
+  "method": "GET",
+  "path": "/odata/v2/BenefitInsurancePlan('{externalCode}')",
+  "operation": "",
+  "fields": ["$format=json", "$expand=coverageOptionsNav"]
+}

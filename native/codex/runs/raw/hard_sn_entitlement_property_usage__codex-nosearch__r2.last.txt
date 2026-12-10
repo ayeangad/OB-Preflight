@@ -1,0 +1,1 @@
+{"method":"GET","path":"/api/sn_ent_verify/verifyentitlements/attribute/{sys_id}","operation":"","fields":[]}

@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"01a25d78-0a8d-7511-87a0-485b9221ef36"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"{\n  \"method\": \"GET\",\n  \"path\": \"/odata/v2/BenefitInsurancePlan('{externalCode}')\",\n  \"operation\": \"\",\n  \"fields\": [\"$format=json\", \"$expand=coverageOptionsNav\"]\n}"}}
+{"type":"turn.completed","usage":{"input_tokens":4715,"cached_input_tokens":0,"cache_write_input_tokens":0,"output_tokens":294,"reasoning_output_tokens":235}}

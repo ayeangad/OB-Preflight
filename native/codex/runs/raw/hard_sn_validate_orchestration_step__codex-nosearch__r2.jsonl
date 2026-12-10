@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"01a25d78-f190-72f1-ab05-a1df5fc7cfb0"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"{\"method\":\"POST\",\"path\":\"/api/sn_devops/v1/devops/orchestration/task/validate\",\"operation\":\"\",\"fields\":[\"toolId\",\"pipelineName\",\"stageName\",\"taskName\"]}"}}
+{"type":"turn.completed","usage":{"input_tokens":4714,"cached_input_tokens":0,"cache_write_input_tokens":0,"output_tokens":317,"reasoning_output_tokens":265}}

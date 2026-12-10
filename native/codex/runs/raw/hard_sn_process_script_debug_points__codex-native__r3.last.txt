@@ -1,0 +1,14 @@
+{
+  "method": "POST",
+  "path": "/api/now/js/debugpoints/process",
+  "operation": "",
+  "fields": [
+    "[].tableName",
+    "[].scriptId",
+    "[].fieldName",
+    "[].lineNumber",
+    "[].evaluationString",
+    "[].debugpointType",
+    "[].operation"
+  ]
+}

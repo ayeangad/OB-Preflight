@@ -1,0 +1,6 @@
+{
+  "method": "GET",
+  "path": "/odata/v2/FormContent(formContentId={formContentId},formDataId={formDataId})",
+  "operation": "",
+  "fields": []
+}

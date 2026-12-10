@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"01a25d78-5ffc-7180-89c7-b7a7be9e2b05"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"{\n  \"method\": \"POST\",\n  \"path\": \"/api/now/v1/clotho/putRealtime\",\n  \"operation\": \"\",\n  \"fields\": [\"table=cmdb_ci_datacenter\", \"sys_id\", \"metric=metered_power\", \"data\"]\n}"}}
+{"type":"turn.completed","usage":{"input_tokens":4717,"cached_input_tokens":0,"cache_write_input_tokens":0,"output_tokens":679,"reasoning_output_tokens":610}}

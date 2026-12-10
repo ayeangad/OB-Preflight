@@ -1,0 +1,6 @@
+{
+  "method": "POST",
+  "path": "/api/sn_cti_core/cti_api/providers/provider_hard/components/component_hard/versions/v1",
+  "operation": "",
+  "fields": ["action=getRenderedTranscript", "agentCallId={agentCallId}"]
+}

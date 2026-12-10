@@ -1,0 +1,6 @@
+{
+  "method": "POST",
+  "path": "/api/now/wrapup/segment/update",
+  "operation": "",
+  "fields": ["segment_id", "wrap_up_code", "wrap_up_notes"]
+}

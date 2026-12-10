@@ -1,0 +1,6 @@
+{
+  "method": "POST",
+  "path": "/api/now/v1/clotho/put/dcim",
+  "operation": "",
+  "fields": ["metric=metered_power", "subject", "values"]
+}

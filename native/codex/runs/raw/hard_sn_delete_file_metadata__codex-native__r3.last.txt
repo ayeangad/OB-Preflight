@@ -1,0 +1,6 @@
+{
+  "method": "DELETE",
+  "path": "/api/now/attachment/{sys_id}/attributes",
+  "operation": "",
+  "fields": []
+}

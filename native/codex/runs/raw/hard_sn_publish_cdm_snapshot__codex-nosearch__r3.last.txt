@@ -1,0 +1,11 @@
+{
+  "method": "POST",
+  "path": "/api/sn_cdm/shared_libraries/components/snapshots",
+  "operation": "",
+  "fields": [
+    "sharedLibraryName={sharedLibraryName}",
+    "componentName={componentName}",
+    "snapshotName={snapshotName}",
+    "data={data}"
+  ]
+}

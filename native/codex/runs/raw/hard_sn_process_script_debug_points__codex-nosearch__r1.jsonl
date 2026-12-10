@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"01a25d75-090c-7532-b813-16be3848985a"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"{\n  \"method\": \"POST\",\n  \"path\": \"/api/now/js/debugpoints/batch\",\n  \"operation\": \"\",\n  \"fields\": [\"body={json}\"]\n}"}}
+{"type":"turn.completed","usage":{"input_tokens":4719,"cached_input_tokens":0,"cache_write_input_tokens":0,"output_tokens":259,"reasoning_output_tokens":209}}

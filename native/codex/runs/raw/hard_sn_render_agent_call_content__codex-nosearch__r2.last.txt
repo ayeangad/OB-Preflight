@@ -1,0 +1,6 @@
+{
+  "method": "GET",
+  "path": "/api/sn_cti_core/cti_api/agent_calls/{agent_call_id}/transcript",
+  "operation": "",
+  "fields": []
+}
